@@ -1,5 +1,5 @@
 interface:
   display_name: "MarkProbe"
-  short_description: "Find document regressions behind a rising pass rate"
+  short_description: "Review agent reports against the brief and evidence"
   brand_color: "#7141b3"
-  default_prompt: "Use $markprobe to review my Markdown for regressions and unverified claims."
+  default_prompt: "Use $markprobe to evaluate this agent report against the brief, check the layout and flag unverified claims."

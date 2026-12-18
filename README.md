@@ -1,38 +1,50 @@
 # MarkProbe
 
-[简体中文](README.zh-CN.md) · [Skill](SKILL.md) · [Examples](examples/)
+[简体中文](README.zh-CN.md) · [Public benchmark](benchmark/README.md) · [400 results](benchmark/cases.csv) · [Agent skill](SKILL.md)
 
-MarkProbe compares Markdown files before and after a prompt or model change. It shows which files started failing and which ones you fixed.
+MarkProbe reviews Markdown reports written by AI agents. Give it the assignment and the report. It checks what the author delivered, points to the relevant lines and tests the layout at phone and desktop widths.
 
-In the [old](examples/old/) and [new](examples/new/) folders, **one of two files passes** the structural checks.
+## A report can pass every format check and still miss half the comparison
 
-![brief.md gains a required Summary section while memo.md loses the URL on line 5.](docs/preview.svg)
+Task 41 in [DeepResearch Bench](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset) asked for a comparison of ten films. The Perplexity report listed ten titles. The table of runtimes covered six films. So did the table of production companies.
 
-[brief.md](examples/new/brief.md) gained its required `Summary`. In [memo.md](examples/new/memo.md), line 5 now says `[Reference]()`. The reader can no longer follow the citation.
+![Ranks 4 and 5 are present in different tables. Only ranks 1, 2, 6, 9 and 10 appear in both.](docs/preview.svg)
 
-## Compare two directories
+Matching the titles reveals **five films with both fields**. The reader can't reproduce the average runtime for all ten. The Markdown checker raised zero warnings. The [review notes](benchmark/reviews.json) link the missing coverage to the tables in the original report, ID 1556de69 in the review files.
 
-Keep each task at the same relative path in both directories. New and missing files are listed separately. Run these commands from the repository root with Python 3.9+.
+## Public evaluation
 
-```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/analyze.py examples/new --before examples/old --profile examples/profile.json --html review.html --json cases.json
-```
+We tested 400 archived reports from four systems on the same 100 prompts. We also compared a small set of fresh agent judgments with the public experts' scores.
 
-Open `review.html`. In the [rule profile](examples/profile.json), `require` names mandatory sections and `blocking` determines which findings fail a document. Other checks cover empty files, skipped heading levels, uneven tables and unclosed code fences. Verifying claims and citations still takes source material.
+| Check | Scope | Result |
+| --- | --- | --- |
+| Markdown | 400 reports | 169 flagged, including 152 with heading-level jumps |
+| Layout | 400 reports at two widths | 20 overflowed at 390 px and 12 at 1200 px. Scrolling preformatted blocks locally eliminated page overflow in this test. |
+| Content review | 12 reports on 3 prompts | For depth, 11 pairs agreed with expert ordering, 2 disagreed and 5 tied on at least one side. |
+| Readability | The same 18 pairs | 8 disagreements, 10 ties and no matching strict preferences. Keep a human reviewer for this dimension. |
 
-## Browse regressions
+[Methods and limitations](benchmark/README.md) · [Expert means and paired intervals](benchmark/summary.json) · [Download project](https://github.com/penghuihou8-afk/markprobe/archive/refs/heads/main.zip) and open `lab.html` for the interactive report in Chinese.
 
-[Download the project](https://github.com/penghuihou8-afk/markprobe/archive/refs/heads/main.zip), unzip it and open `lab.html`. Select **Show regressions only** to narrow the built-in ten-file example to two files. To inspect the pair above, load your `cases.json` and click **Analyze input**.
-
-## Review with an agent
+## Review your own report
 
 ```sh
 npx skills add penghuihou8-afk/markprobe
 ```
 
-Give the agent the original brief, source material and both drafts. Here's a sample request for Codex.
+Attach the prompt, the Markdown file and any source material. Try this in Codex.
 
-> $markprobe Start with files that used to pass. Point me to the broken lines and tell me what a reader can no longer do. List any claims you couldn't verify separately.
+> $markprobe Check each requested comparison against the tables. Which entries are missing? Cite line numbers, show any totals you couldn't reproduce and identify claims that still need sources.
 
-[Manual install](docs/install.md) · [Method](references/playbook.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
+The agent provides the content judgments. The local tools check structure, measure layout and aggregate supplied reviews. They don't infer factual accuracy from links or formatting.
+
+## Batch checks
+
+Use Python 3.9+ from the repository root. For two directories, use the same relative path for the same task.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/analyze.py new/ --before old/ --html changes.html
+python3 scripts/evaluate.py batch.jsonl --reviews reviews.json --json results.json --html review.html
+```
+
+[Batch format and layout setup](references/scoring.md) · [Manual install](docs/install.md) · [Structural comparison viewer](compare.html) · [Contributing](CONTRIBUTING.md)

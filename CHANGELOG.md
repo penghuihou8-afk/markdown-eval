@@ -1,5 +1,12 @@
 # Changes
 
+## 0.3.0 · Report evaluation
+
+- Review reports against their prompts with evidence-linked ordinal judgments.
+- Measure page overflow in offline Chrome and compare a local scrolling treatment.
+- Publish a 400-report audit and 12-report review pilot. Keep readability under human review.
+- Open lab.html for the public audit and compare.html for the earlier regression viewer.
+
 ## 0.2.0 · Standalone edition
 
 - Split MarkProbe into an independent skill with a field guide and prompt-only path.

@@ -1,6 +1,6 @@
 # Behavioral checks
 
-These are review scenarios, not measured improvements. Run the same redacted requests with and without the skill, in fresh sessions using the same model. Record the input, model, evidence cited, incorrect claims, intervention count, elapsed time and outcome. Do not award a pass for matching phrasing.
+For measured performance see [the public audit](../benchmark/README.md). These are review scenarios, not measured improvements. Run the same redacted requests with and without the skill, in fresh sessions using the same model. Record the input, model, evidence cited, incorrect claims, intervention count, elapsed time and outcome. Do not award a pass for matching phrasing.
 
 | Request or situation | Expected decision |
 | --- | --- |

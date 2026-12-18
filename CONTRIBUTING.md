@@ -1,5 +1,7 @@
 # Contributing
 
-For a proposed change to MarkProbe, open an issue with one synthetic input, your expected output and what happened. Include the client and runtime versions. Avoid production logs.
+Provide a public case ID or a small synthetic fixture for bugs. Describe expected behavior, actual output and the runtime. Do not include private reports or credentials.
 
-For calculation changes, add a regression in test_skill.py, run the tests from the README and check the matching example. For skill changes, include the expected decision for a case in docs/evaluation.md. For browser changes, test Reset, invalid input and Print in a current browser without network access.
+Run `python3 -B -m unittest` after installing requirements.txt. Keep regressions in test_evaluate.py or test_skill.py. Check lab.html filters and the separate comparison viewer when changing either UI.
+
+For changes to the rubric, record the new version, keep the original judgments intact and evaluate on held-out prompts. Record all exclusions, ties and missing scores. Do not tune on expert labels and report the same tasks as an independent test.

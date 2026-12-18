@@ -1,0 +1,26 @@
+{
+  "gemini-2.5-pro-deepresearch.jsonl": {
+    "sha256": "0ead8c3cc42c3ea844e71be7bf21670a608feaa5a718695e3b215247d9198a80",
+    "url": "https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset/resolve/f7d27cdd3930dd1eaf67a217821e616cc62e9f8e/generated_reports/gemini-2.5-pro-deepresearch.jsonl"
+  },
+  "grok-deeper-search.jsonl": {
+    "sha256": "f14c64de8c22d66b5a1c08af0cb0d829d9a4b671378a2952230b2219d258f0ba",
+    "url": "https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset/resolve/f7d27cdd3930dd1eaf67a217821e616cc62e9f8e/generated_reports/grok-deeper-search.jsonl"
+  },
+  "human_RACE_annotation.jsonl": {
+    "sha256": "53db6bef71888ba17ecdf62aa67a407a4d524811b3162382d53e69044560b01b",
+    "url": "https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset/resolve/f7d27cdd3930dd1eaf67a217821e616cc62e9f8e/human_RACE_annotation.jsonl"
+  },
+  "openai-deepresearch.jsonl": {
+    "sha256": "8a9dbbf7f18d8c985bc4d4f450089eb4bb73e77dbf7168a1bb4c81f811e06d84",
+    "url": "https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset/resolve/f7d27cdd3930dd1eaf67a217821e616cc62e9f8e/generated_reports/openai-deepresearch.jsonl"
+  },
+  "perplexity-Research.jsonl": {
+    "sha256": "0a3b855862c99f108abf97b9e402b43eb4d3376c3ec93c2e0a9c871b70d0736e",
+    "url": "https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset/resolve/f7d27cdd3930dd1eaf67a217821e616cc62e9f8e/generated_reports/perplexity-Research.jsonl"
+  },
+  "spec.json": {
+    "sha256": "d431b29d97b6f73e69d547109cf5081578fac931e72afe95639ebe766c1b2a20",
+    "url": "https://spec.commonmark.org/0.31.2/spec.json"
+  }
+}

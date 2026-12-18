@@ -1,0 +1,275 @@
+{
+  "engine": {
+    "engine": "152.0.7977.83",
+    "platform": "darwin",
+    "playwright": "1.62.1"
+  },
+  "parser": "4.4.0",
+  "commonmark": {
+    "total": 652,
+    "different": [
+      218,
+      239,
+      240
+    ]
+  },
+  "annotations": 150,
+  "duplicate_tasks": [
+    43
+  ],
+  "pilot": {
+    "coverage": {
+      "agree": 8,
+      "disagree": 3,
+      "skill_tie": 7
+    },
+    "depth": {
+      "agree": 11,
+      "skill_tie": 5,
+      "disagree": 2
+    },
+    "instruction": {
+      "agree": 7,
+      "skill_tie": 9,
+      "both_tie": 1,
+      "disagree": 1
+    },
+    "readability": {
+      "skill_tie": 9,
+      "disagree": 8,
+      "both_tie": 1
+    }
+  },
+  "systems": {
+    "gemini-2.5-pro-deepresearch": {
+      "n": 100,
+      "flagged": 75,
+      "rules": {
+        "heading-jump": 75,
+        "table-width": 1
+      },
+      "layout": {
+        "390": {
+          "page_px": 2,
+          "wide_tables": 0,
+          "wide_code": 2,
+          "contained_px": 0
+        },
+        "1200": {
+          "page_px": 0,
+          "wide_tables": 0,
+          "wide_code": 0,
+          "contained_px": 0
+        }
+      },
+      "experts": {
+        "coverage": 79.807,
+        "depth": 77.733,
+        "instruction": 76.493,
+        "readability": 77.313,
+        "overall": 76.46
+      },
+      "excluding_duplicates": 76.354
+    },
+    "grok-deeper-search": {
+      "n": 100,
+      "flagged": 75,
+      "rules": {
+        "heading-jump": 75
+      },
+      "layout": {
+        "390": {
+          "page_px": 0,
+          "wide_tables": 0,
+          "wide_code": 0,
+          "contained_px": 0
+        },
+        "1200": {
+          "page_px": 0,
+          "wide_tables": 0,
+          "wide_code": 0,
+          "contained_px": 0
+        }
+      },
+      "experts": {
+        "coverage": 66.333,
+        "depth": 58.28,
+        "instruction": 72.147,
+        "readability": 70.213,
+        "overall": 64.447
+      },
+      "excluding_duplicates": 64.503
+    },
+    "openai-deepresearch": {
+      "n": 100,
+      "flagged": 19,
+      "rules": {
+        "empty-link": 2,
+        "table-width": 15,
+        "heading-jump": 2
+      },
+      "layout": {
+        "390": {
+          "page_px": 15,
+          "wide_tables": 0,
+          "wide_code": 15,
+          "contained_px": 0
+        },
+        "1200": {
+          "page_px": 11,
+          "wide_tables": 0,
+          "wide_code": 11,
+          "contained_px": 0
+        }
+      },
+      "experts": {
+        "coverage": 82.287,
+        "depth": 80.78,
+        "instruction": 80.86,
+        "readability": 78.98,
+        "overall": 80.88
+      },
+      "excluding_duplicates": 80.946
+    },
+    "perplexity-Research": {
+      "n": 100,
+      "flagged": 0,
+      "rules": {},
+      "layout": {
+        "390": {
+          "page_px": 3,
+          "wide_tables": 0,
+          "wide_code": 3,
+          "contained_px": 0
+        },
+        "1200": {
+          "page_px": 1,
+          "wide_tables": 0,
+          "wide_code": 1,
+          "contained_px": 0
+        }
+      },
+      "experts": {
+        "coverage": 70.027,
+        "depth": 64.867,
+        "instruction": 72.767,
+        "readability": 71.307,
+        "overall": 67.773
+      },
+      "excluding_duplicates": 67.816
+    },
+    "all": {
+      "n": 400,
+      "flagged": 169,
+      "rules": {
+        "heading-jump": 152,
+        "table-width": 16,
+        "empty-link": 2
+      },
+      "layout": {
+        "390": {
+          "page_px": 20,
+          "wide_tables": 0,
+          "wide_code": 20,
+          "contained_px": 0
+        },
+        "1200": {
+          "page_px": 12,
+          "wide_tables": 0,
+          "wide_code": 12,
+          "contained_px": 0
+        }
+      },
+      "experts": {
+        "coverage": 74.613,
+        "depth": 70.415,
+        "instruction": 75.567,
+        "readability": 74.453,
+        "overall": 72.39
+      },
+      "excluding_duplicates": 72.405
+    }
+  },
+  "paired": {
+    "gemini-2.5-pro-deepresearch vs grok-deeper-search": [
+      12.01,
+      8.11,
+      15.97
+    ],
+    "gemini-2.5-pro-deepresearch vs openai-deepresearch": [
+      -4.42,
+      -8.52,
+      -0.13
+    ],
+    "gemini-2.5-pro-deepresearch vs perplexity-Research": [
+      8.69,
+      4.71,
+      12.66
+    ],
+    "grok-deeper-search vs openai-deepresearch": [
+      -16.43,
+      -20.13,
+      -12.41
+    ],
+    "grok-deeper-search vs perplexity-Research": [
+      -3.33,
+      -6.39,
+      -0.25
+    ],
+    "openai-deepresearch vs perplexity-Research": [
+      13.11,
+      9.53,
+      16.47
+    ]
+  },
+  "pilot_map": {
+    "0235a510": [
+      19,
+      "gemini-2.5-pro-deepresearch"
+    ],
+    "3b205a99": [
+      39,
+      "gemini-2.5-pro-deepresearch"
+    ],
+    "489a66d3": [
+      41,
+      "gemini-2.5-pro-deepresearch"
+    ],
+    "0a033ae4": [
+      19,
+      "grok-deeper-search"
+    ],
+    "899655ea": [
+      39,
+      "grok-deeper-search"
+    ],
+    "5c293a6c": [
+      41,
+      "grok-deeper-search"
+    ],
+    "f7bacd88": [
+      19,
+      "openai-deepresearch"
+    ],
+    "2a46c0eb": [
+      39,
+      "openai-deepresearch"
+    ],
+    "34b5406a": [
+      41,
+      "openai-deepresearch"
+    ],
+    "4f077d0e": [
+      19,
+      "perplexity-Research"
+    ],
+    "cd502e7d": [
+      39,
+      "perplexity-Research"
+    ],
+    "1556de69": [
+      41,
+      "perplexity-Research"
+    ]
+  }
+}
