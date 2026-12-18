@@ -1,0 +1,5 @@
+interface:
+  display_name: "MarkProbe"
+  short_description: "Find document regressions behind a rising pass rate"
+  brand_color: "#7141b3"
+  default_prompt: "Use $markprobe to review my Markdown for regressions and unverified claims."

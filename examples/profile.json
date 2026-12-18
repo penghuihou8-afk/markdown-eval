@@ -1,0 +1,12 @@
+{
+  "require": [
+    "Summary"
+  ],
+  "blocking": [
+    "empty",
+    "open-fence",
+    "missing-section",
+    "table-width",
+    "empty-link"
+  ]
+}

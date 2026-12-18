@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 304" role="img"><title>The overall structural pass rate rose by 20 percentage points. Two previous passes now fail. Review those cases before a release decision. The small folder fixture below also shows a zero net change with a real regression.</title>
+<rect width="1080" height="304" rx="22" fill="#101c2b"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="white">
+<text x="42" y="63" letter-spacing="2" font-weight="bold" font-size="15" fill="#abbed0">AGENT SKILL   /   CASE 01</text>
+<text x="40" y="121" font-size="49" font-weight="bold" letter-spacing="-2">MarkProbe</text>
+<text x="42" y="154" font-size="17" fill="#bbe0dc">Synthetic example</text>
+<path d="M42 190H1038" stroke="#38495a"/>
+<text x="450" y="76" font-size="18" fill="#b5c3d1">Before</text><rect x="555" y="64" width="375" height="14" fill="#293747" rx="4"/><rect x="555.00" y="64" width="225.00" height="14" fill="#c6a4ff" rx="4"/><text x="1033" y="77" font-size="18" text-anchor="end">60%</text><text x="450" y="119" font-size="18" fill="#b5c3d1">After</text><rect x="555" y="107" width="375" height="14" fill="#293747" rx="4"/><rect x="555.00" y="107" width="300.00" height="14" fill="#c6a4ff" rx="4"/><text x="1033" y="120" font-size="18" text-anchor="end">80%</text><text x="42" y="239" font-size="29" font-weight="bold">6 → 8</text><text x="42" y="270" font-size="17" fill="#a7b8c9">Passes out of 10</text><text x="382" y="239" font-size="29" font-weight="bold">4 fixed</text><text x="382" y="270" font-size="17" fill="#a7b8c9">Fail → pass</text><text x="722" y="239" font-size="29" font-weight="bold">2 slipped</text><text x="722" y="270" font-size="17" fill="#a7b8c9">Pass → fail</text></g></svg>
