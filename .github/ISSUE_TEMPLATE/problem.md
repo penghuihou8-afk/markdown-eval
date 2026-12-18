@@ -1,6 +1,6 @@
 ---
 name: Reproducible issue
-about: Report an incorrect MarkProbe decision or calculation
+about: Report an incorrect Markdown Eval decision or calculation
 ---
 
 ### Environment

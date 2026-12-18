@@ -1,9 +1,9 @@
 ---
-name: markprobe
+name: markdown-eval
 description: Evaluate Markdown deliverables against the user's actual request and produce an interactive D1–D4 evidence report, per-file scores and an issue ledger. Use for Markdown 产物评估、Agent 输出验收、计划与成稿检查、批量试评与渲染复核. For format-only diffs, use the structural tool.
 ---
 
-# MarkProbe
+# Markdown Eval
 
 A user gives you a brief and one or more Markdown artifacts. Deliver an assessment they can inspect, not just a lint summary. Use the language of the request for findings. The bundled four-dimension report interface is Chinese.
 

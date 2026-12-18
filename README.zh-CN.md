@@ -1,12 +1,12 @@
-# MarkProbe
+# Markdown Eval
 
-[English](README.md) · [下载示例报告](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) · [评分规则](references/dimensions.md) · [SKILL.md](SKILL.md)
+[English](README.md) · [下载示例报告](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html) · [评分规则](references/dimensions.md) · [SKILL.md](SKILL.md)
 
-MarkProbe 是一个评估 Markdown 产物的 Agent Skill。把**原始任务和一份或一批 Markdown** 交给 Agent，它会对照要求检查内容和执行路径，结合渲染证据，交付一份能追溯到原文行号的 **HTML 评估报告**。
+Markdown Eval 是一个评估 Markdown 产物的 Agent Skill。把**原始任务和一份或一批 Markdown** 交给 Agent，它会对照要求检查内容和执行路径，结合渲染证据，交付一份能追溯到原文行号的 **HTML 评估报告**。
 
-[![电影票房报告四维评估。点击下载可交互的 HTML 示例。](docs/report.jpg)](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html)
+[![电影票房报告四维评估。点击下载可交互的 HTML 示例。](docs/report.jpg)](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html)
 
-[下载 HTML](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) 后用浏览器打开。点一份报告查看扣分原因，点某个维度筛选问题，再把需要改的条目导出成 CSV。
+[下载 HTML](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html) 后用浏览器打开。点一份报告查看扣分原因，点某个维度筛选问题，再把需要改的条目导出成 CSV。
 
 ## 评估哪四个维度？
 
@@ -29,7 +29,7 @@ MarkProbe 是一个评估 Markdown 产物的 Agent Skill。把**原始任务和�
 
 | 文件 | 用途 |
 | --- | --- |
-| [report.html](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) | 查看四维分数、证据覆盖、问题分布和单份评语，可筛选、打印和导出 |
+| [report.html](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html) | 查看四维分数、证据覆盖、问题分布和单份评语，可筛选、打印和导出 |
 | scores.csv | 每份产物一行，含各维分数、核验状态、观察均分和封顶后分数 |
 | issues.csv | 每个确认问题一行，含严重度、行号、影响和修改建议 |
 | assessment.json | 保存结构化结果，方便复查或接入自己的评测流程 |
@@ -44,12 +44,12 @@ MarkProbe 是一个评估 Markdown 产物的 Agent Skill。把**原始任务和�
 ## 安装与使用
 
 ```sh
-npx skills add penghuihou8-afk/markprobe
+npx skills add penghuihou8-afk/markdown-eval
 ```
 
 在 Codex 里附上任务和文档后，可以直接说
 
-> $markprobe 请按四维口径评估这批 Markdown。区分执行计划和最终成稿，逐项列出证据行、影响和最小修复。没有核实的内容单独列出。生成交互式 HTML 报告、评分表和问题台账。
+> $markdown-eval 请按四维口径评估这批 Markdown。区分执行计划和最终成稿，逐项列出证据行、影响和最小修复。没有核实的内容单独列出。生成交互式 HTML 报告、评分表和问题台账。
 
 Agent 阅读原文、核对证据并填写评审记录。脚本负责校验、算分和生成文件。只有本地私有版本按需嵌入原文、任务或截图。分享前请检查评语和标题是否含有敏感信息。
 

@@ -74,7 +74,7 @@ article{{padding:16px}}.row{{display:grid;grid-template-columns:30% 1fr;gap:12px
 .track{{background:#edf1f4;border-radius:3px}}i{{background:#7141b3;display:block;border-radius:3px;height:13px}}i.bad{{background:#df7042}}i.alt{{background:#526ac7}}
 summary{{cursor:pointer;color:#026959;font-weight:600}}details{{margin:14px 0}}footer{{margin-top:32px;color:#607982;font-size:12px}}
 @media print{{.grid{{max-height:none;overflow:visible}}tr{{break-inside:avoid}}}}
-</style><main><header>MARKPROBE &nbsp; / &nbsp; {status}</header><h1>{esc(title)}</h1>
+</style><main><header>MARKDOWN EVAL &nbsp; / &nbsp; {status}</header><h1>{esc(title)}</h1>
 <section>{cards}</section><p>{esc(caption)}</p>{content}<footer>Generated locally · Review names and file paths before sharing.</footer></main></html>"""
 
 
@@ -315,7 +315,7 @@ def run(a):
             advisory,
         )
     return result, report(
-        "MarkProbe",
+        "Markdown Eval",
         a.demo,
         metrics,
         "Structural checks only. Paths align paired files. Missing and new files are excluded from paired pass counts. Locations identify the containing block.",

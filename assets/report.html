@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>MarkProbe · Markdown 产物评估报告</title>
+<title>Markdown Eval · Markdown 产物评估报告</title>
 <style>
 :root{--ink:#18233e;--muted:#596883;--blue:#3453c5;--wire:#dee4ef;--ice:#eef3ff;--teal:#087568;--bad:#ac3a26;--bg:#f4f6fa;--shadow:0 3px 10px #18234105}
 *{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg)}html{scroll-padding-top:94px;scroll-behavior:smooth}main,.head{width:min(1190px,92%);margin:auto}main{padding:36px 0 60px}header{position:sticky;z-index:5;top:0;background:#fffffffa;border-bottom:1px solid var(--wire)}.head,.flex,.blocktitle,.actions,nav,.brand,.legend,.pill,.filters,.line,.key,.links{display:flex;align-items:center;gap:12px}.head,.flex,.blocktitle,.line{justify-content:space-between}.head{height:70px}.brand{font:720 21px Arial;letter-spacing:-.6px;gap:9px}
@@ -22,7 +22,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.3vw,39px);letter-spacing:-1.3px;li
 </head>
 <body>
 <header><div class="head">
-<div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#3453c5"/><path d="M7 20V10l8 8 8-8v10" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><circle cx="15" cy="9" r="2.2" fill="#89f5d3"/></svg>MarkProbe</div>
+<div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#3453c5"/><path d="M7 20V10l8 8 8-8v10" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><circle cx="15" cy="9" r="2.2" fill="#89f5d3"/></svg>Markdown Eval</div>
 <nav><a href="#overview" class="on">评估概览</a><a href="#cases">典型样本</a><a href="#ledger">明细台账</a><a href="#rules">规则验证</a><a href="#method">评估口径</a></nav>
 <div class="actions"><button class="ghost smallhide" id="print">打印</button><button class="primary" id="export"><svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出评分表</button></div>
 </div></header>
@@ -40,7 +40,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.3vw,39px);letter-spacing:-1.3px;li
 <section id="rules"><div class="blocktitle"><h2>规则验证</h2><span class="label">保留历史结果，建议不回溯改分</span></div><div class="panel"><div id="decision" class="tabs"></div><div id="ruleslist"></div></div></section>
 <section id="method"><div class="blocktitle"><h2>评估口径与边界</h2></div><div class="panel"><div class="method" id="definitions"></div>
 <div class="mini" style="margin:21px 0"><b>计分方法　/　v0.1</b><p>每维满分 5 分，最低 1 分。轻微每条扣 0.5 分，累计最多扣 2 分。一般每条扣 1 分，累计最多扣 3 分。严重每条扣 3 分，致命每条扣 4 分。同一根因只在主维度扣一次。</p><p>四维均可评时取算术平均。底线命中后单份结果最高 2 分，观察均分保留封顶前数值。部分验证仅反映可见范围。未评审、无法验证和注明暂缓评分的维度留空，不以 5 分填补。</p></div><p id="limits"></p></div></section>
-<footer>MarkProbe　/　离线评估快照　·　筛选不改变全批统计</footer>
+<footer>Markdown Eval　/　离线评估快照　·　筛选不改变全批统计</footer>
 </main>
 <dialog id="drawer" aria-labelledby="detailTitle"><div class="dialoghead"><div class="flex"><span id="badge" class="label"></span><div class="actions"><button id="prev" aria-label="上一个样本">←</button><button id="next" aria-label="下一个样本">→</button><button id="close">关闭 ×</button></div></div><h2 id="detailTitle"></h2><div class="tabs" id="subtabs"></div></div><div id="detail" class="detail"></div></dialog>
 <script type="application/json" id="model">__REPORT_DATA__</script>
@@ -59,7 +59,7 @@ const getScores=R.filter(r=>r.observed!=null),bins=uniq(getScores.map(r=>r.obser
 const byScore=v=>getScores.filter(r=>r.observed===v).length
 const issueRows=R.flatMap((r,i)=>r.issues.map((x,j)=>({r,i,x,j})))
 const hasGap=r=>r.gaps.length||D.some(d=>r.evidence[d].status!=='full'||r.scores[d]==null)
-document.title=M.title+' · MarkProbe'
+document.title=M.title+' · Markdown Eval'
 nset('title',M.title);nset('subtitle',M.subtitle||'四维评估　/　离线快照')
 $('mean').innerHTML=f(S.mean)+'<small>/ 5.00</small>'
 nset('summary',M.summary||`${S.affected} 份产物涉及已确认问题。先核对影响核心目标的偏差，再补查证据缺口。`)
@@ -148,7 +148,7 @@ function csv(all){
  lines.push(m===1?[r.id,r.title,x.dim,x.severity,x.weight,x.root,x.lines.join(','),x.problem,x.impact,x.fix]:[r.id,r.title,r.role,...D.map(k=>r.scores[k]),r.observed,r.final,r.issues.length,...D.map(k=>M.status[r.evidence[k].status]),r.scope,r.gaps.join(' · ')])}
  const safe=v=>{let s=String(v??'');return '"'+(/^\s*[=+@-]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'}
  const url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
- const a=document.createElement('a');a.href=url;a.download='MarkProbe-'+modes[m]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+ const a=document.createElement('a');a.href=url;a.download='markdown-eval-'+modes[m]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 $('exportView').onclick=()=>csv(false);$('export').onclick=()=>csv(true);$('print').onclick=()=>window.print()
 display()

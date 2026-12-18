@@ -1,5 +1,5 @@
 interface:
-  display_name: "MarkProbe"
+  display_name: "Markdown Eval"
   short_description: "Evaluate Markdown with a four-dimension evidence report"
   brand_color: "#3855D5"
-  default_prompt: "Use $markprobe to evaluate my Markdown against the task, verify the rendered output and deliver an interactive four-dimension report."
+  default_prompt: "Use $markdown-eval to evaluate my Markdown against the task, verify the rendered output and deliver an interactive four-dimension report."
