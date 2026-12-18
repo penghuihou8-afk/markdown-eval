@@ -1,52 +1,66 @@
 # MarkProbe
 
-[English](README.md) · [评测方法与结果](benchmark/README.md) · [400 份明细](benchmark/cases.csv) · [技能说明](SKILL.md)
+[English](README.md) · [下载示例报告](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) · [评分规则](references/dimensions.md) · [SKILL.md](SKILL.md)
 
-MarkProbe 用来评测 Agent 生成的 Markdown 报告。给它原始任务和成稿，它会逐项检查交付内容，标出有问题的行。配套脚本可以批量检查格式，并测量报告在手机和桌面宽度下有没有超出屏幕。
+MarkProbe 是一个评估 Markdown 产物的 Agent Skill。把**原始任务和一份或一批 Markdown** 交给 Agent，它会对照要求检查内容和执行路径，结合渲染证据，交付一份能追溯到原文行号的 **HTML 评估报告**。
 
-## 一份格式检查通过的报告，漏掉了哪些内容？
+[![电影票房报告四维评估。点击下载可交互的 HTML 示例。](docs/report.jpg)](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html)
 
-[DeepResearch Bench](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset) 第 41 题要求横向比较十部电影。Perplexity 的报告列出了十部电影，片长表和制作公司表各有六部。
+[下载 HTML](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) 后用浏览器打开。点一份报告查看扣分原因，点某个维度筛选问题，再把需要改的条目导出成 CSV。
 
-![第 4 名和第 5 名分别只出现在其中一张表里，只有第 1、2、6、9、10 名两项都齐。](docs/preview.zh-CN.svg)
+## 评估哪四个维度？
 
-按片名对照，只有 **5 部电影同时列出了片长和制作公司**。报告还给出了平均片长，但读者没法用表中数据复算十部电影的均值。这份报告没有触发任何 Markdown 格式警告。
-
-可以在[逐篇评审记录](benchmark/reviews.json)中搜索 `1556de69`，对照原文第 9–20、26–33 和 41–48 行。
-
-## 公开数据实测
-
-四套系统回答了相同的 100 道题。我们检查了 400 份已有成稿，并从有专家标注的任务中选了三题，另请 Agent 逐篇复评。
-
-| 检查项 | 范围 | 结果 |
+| 维度 | 看什么 | 例子 |
 | --- | --- | --- |
-| Markdown 格式 | 400 份 | 169 份有警告，152 份涉及标题跳级。警告需要结合上下文判断。 |
-| 排版 | 每份测两种宽度 | 手机宽度有 20 份整页溢出，桌面宽度有 12 份。让代码块独立滚动后，两组都降到 0。 |
-| 分析深度 | 12 份，18 对 | 11 对和专家排序一致，2 对相反，5 对至少一方打平。 |
-| 可读性 | 同样的 18 对 | 8 对与专家排序相反，10 对打平。该项暂时保留人工复核。 |
+| D1 任务理解与目标对齐 | 目标、范围、硬约束和当前交付阶段 | 要求逐片比较十部电影，片长表只列出六部 |
+| D2 内容准确性与依据忠实度 | 数字、单位、内部一致性和可核对的来源 | 同一部电影在正文和表格中的票房相差近十倍 |
+| D3 结构逻辑与可执行性 | 推理能否支持结论，计划能否执行和验收 | 只看票房前十，缺少各类上映总量，无法比较成功概率 |
+| D4 Markdown 解析与渲染完整性 | 源码与渲染结果是否一致，内容有没有丢失、裁切或错位 | 页面没有横向滚动，仍需确认表格里的数据是否显示完整 |
 
-[下载项目](https://github.com/penghuihou8-afk/markprobe/archive/refs/heads/main.zip)，解压后打开 **lab.html**，可以筛选全部记录、查看专家评分和逐篇评语。评测对象是数据集收录的历史版本。三道题的复评结果只用于检查评分方法。
+每维从 5 分起扣，同一根因只扣一次。四维都有分才计算观察均分。计划按当前阶段的要求评估。缺少参考资料时保留待核项，缺少渲染证据时 D4 留空。分数和核验范围一起看。
 
-## 用自己的报告试一下
+## 需要提供什么？
+
+- **任务要求**。用户原话、交付阶段和必须满足的约束。缺少原始任务时，D1 留空。
+- **Markdown 产物**。直接粘贴正文，或提供单个文件、目录。批量评估时说明每份文档对应哪个任务。
+- **可选证据**。原始材料、附件、目标平台的渲染截图，或提供可用于测量的本地渲染环境。
+
+## 会拿到什么？
+
+| 文件 | 用途 |
+| --- | --- |
+| [report.html](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) | 查看四维分数、证据覆盖、问题分布和单份评语，可筛选、打印和导出 |
+| scores.csv | 每份产物一行，含各维分数、核验状态、观察均分和封顶后分数 |
+| issues.csv | 每个确认问题一行，含严重度、行号、影响和修改建议 |
+| assessment.json | 保存结构化结果，方便复查或接入自己的评测流程 |
+
+<details>
+<summary>查看单份报告的扣分详情截图</summary>
+
+![逐维评分与问题详情](docs/detail.jpg)
+
+</details>
+
+## 安装与使用
 
 ```sh
 npx skills add penghuihou8-afk/markprobe
 ```
 
-在 Codex 里附上原始任务、Markdown 文件和可用的参考资料。
+在 Codex 里附上任务和文档后，可以直接说
 
-> $markprobe 按原始任务检查这份报告。每张表都覆盖了要求比较的对象吗？标出漏项和行号，复算关键数字，把缺少依据的结论单独列出来。
+> $markprobe 请按四维口径评估这批 Markdown。区分执行计划和最终成稿，逐项列出证据行、影响和最小修复。没有核实的内容单独列出。生成交互式 HTML 报告、评分表和问题台账。
 
-内容判断由 Agent 完成。脚本可以统计已提交的评分、检查格式和测量版面。外部资料不足时，事实准确性保留为未核验。
+Agent 阅读原文、核对证据并填写评审记录。脚本负责校验、算分和生成文件。只有本地私有版本按需嵌入原文、任务或截图。分享前请检查评语和标题是否含有敏感信息。
 
-## 批量评测
+## 示例来自哪里？
 
-在项目根目录使用 Python 3.9+。比较前后两个目录时，同一任务使用相同的相对路径。
+用 [DeepResearch Bench](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset/tree/f7d27cdd3930dd1eaf67a217821e616cc62e9f8e) 第 41 题的四份历史报告重新试评。行号对应各份 article 字段。四份均测过 390 和 1200 像素下的页面宽度，D4 按部分验证处理。评语来自本次 Agent 评审，未全面核验外部票房数字。单题示例不能代表模型排名。
+
+在仓库根目录用 Python 3.9+ 重建示例。命令会读取[已经完成的评审记录](examples/film-review.json)，不会重新评审正文。
 
 ```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/analyze.py new/ --before old/ --html changes.html
-python3 scripts/evaluate.py batch.jsonl --reviews reviews.json --json results.json --html review.html
+python3 scripts/report.py build examples/film-review.json --out local/demo
 ```
 
-[批量输入格式和排版测试](references/scoring.md) · [手动安装](docs/install.md#手动安装) · [结构对比工具](compare.html) · [复现评测](benchmark/README.md)
+[输入格式与渲染步骤](references/record.md) · [手动安装](docs/install.md#手动安装) · [早期 400 份报告实验，独立口径](benchmark/README.md)

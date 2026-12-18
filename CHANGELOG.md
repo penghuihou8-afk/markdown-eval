@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.0 · Evidence reports
+
+- Assess Markdown deliverables against a four-dimension rubric and keep unknowns visible.
+- Export an interactive report, two CSV tables and structured results.
+- Reproduce a public film analysis example. Keep the earlier preference experiment separate.
+
 ## 0.3.0 · Report evaluation
 
 - Review reports against their prompts with evidence-linked ordinal judgments.

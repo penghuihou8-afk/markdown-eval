@@ -1,5 +1,5 @@
 interface:
   display_name: "MarkProbe"
-  short_description: "Review agent reports against the brief and evidence"
-  brand_color: "#7141b3"
-  default_prompt: "Use $markprobe to evaluate this agent report against the brief, check the layout and flag unverified claims."
+  short_description: "Evaluate Markdown with a four-dimension evidence report"
+  brand_color: "#3855D5"
+  default_prompt: "Use $markprobe to evaluate my Markdown against the task, verify the rendered output and deliver an interactive four-dimension report."

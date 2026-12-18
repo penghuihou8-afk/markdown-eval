@@ -1,50 +1,66 @@
 # MarkProbe
 
-[简体中文](README.zh-CN.md) · [Public benchmark](benchmark/README.md) · [400 results](benchmark/cases.csv) · [Agent skill](SKILL.md)
+[简体中文](README.zh-CN.md) · [Download sample report](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) · [Rubric](references/dimensions.md) · [SKILL.md](SKILL.md)
 
-MarkProbe reviews Markdown reports written by AI agents. Give it the assignment and the report. It checks what the author delivered, points to the relevant lines and tests the layout at phone and desktop widths.
+Give your agent **the original brief and one or more Markdown files**. MarkProbe produces an **interactive HTML review** with four scores, the evidence behind each deduction and a proposed fix. It distinguishes a plan from a finished deliverable and records what the reviewer could not verify.
 
-## A report can pass every format check and still miss half the comparison
+[![MarkProbe report comparing four responses to the same research task. Download the interactive example.](docs/report.jpg)](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html)
 
-Task 41 in [DeepResearch Bench](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset) asked for a comparison of ten films. The Perplexity report listed ten titles. The table of runtimes covered six films. So did the table of production companies.
+Open the [downloaded HTML](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) in a browser. Select a report to inspect its issues, filter by dimension or export the rows you want to fix. The current report interface is in Chinese.
 
-![Ranks 4 and 5 are present in different tables. Only ranks 1, 2, 6, 9 and 10 appear in both.](docs/preview.svg)
+## What gets checked?
 
-Matching the titles reveals **five films with both fields**. The reader can't reproduce the average runtime for all ten. The Markdown checker raised zero warnings. The [review notes](benchmark/reviews.json) link the missing coverage to the tables in the original report, ID 1556de69 in the review files.
-
-## Public evaluation
-
-We tested 400 archived reports from four systems on the same 100 prompts. We also compared a small set of fresh agent judgments with the public experts' scores.
-
-| Check | Scope | Result |
+| Dimension | What to look for | Example |
 | --- | --- | --- |
-| Markdown | 400 reports | 169 flagged, including 152 with heading-level jumps |
-| Layout | 400 reports at two widths | 20 overflowed at 390 px and 12 at 1200 px. Scrolling preformatted blocks locally eliminated page overflow in this test. |
-| Content review | 12 reports on 3 prompts | For depth, 11 pairs agreed with expert ordering, 2 disagreed and 5 tied on at least one side. |
-| Readability | The same 18 pairs | 8 disagreements, 10 ties and no matching strict preferences. Keep a human reviewer for this dimension. |
+| D1 · Task alignment | Requested outcome, constraints and delivery stage | A comparison of ten films lists runtimes for only six. |
+| D2 · Accuracy and source fidelity | Arithmetic, units, internal consistency and accessible sources | A film's box office figure differs by a factor of ten between the text and the table. |
+| D3 · Logic and feasibility | Evidence for conclusions, dependencies and acceptance tests | Counting hits alone gives no success rate without the total releases per genre. |
+| D4 · Markdown rendering | Whether the rendered output preserves the source and its relationships | A table can clip cells even if the page fits the viewport. |
 
-[Methods and limitations](benchmark/README.md) · [Expert means and paired intervals](benchmark/summary.json) · [Download project](https://github.com/penghuihou8-afk/markprobe/archive/refs/heads/main.zip) and open `lab.html` for the interactive report in Chinese.
+Each dimension starts at five. A root cause counts once. The mean requires all four dimensions. A score describes what the reviewer could check. Evidence coverage appears alongside it.
 
-## Review your own report
+## Inputs
+
+- **Brief** with the user's requirements and the expected stage of work. Without it D1 remains unscored.
+- **Markdown** as pasted text, a file or a directory. Pair each document with its brief.
+- **Optional evidence** such as source documents, attachments, screenshots or a local renderer. Without rendering evidence D4 remains unscored.
+
+## Outputs
+
+| File | Contents |
+| --- | --- |
+| [report.html](https://github.com/penghuihou8-afk/markprobe/raw/refs/heads/main/examples/report.html) | Offline dashboard, issue filters, per-document reviews and CSV export |
+| scores.csv | Four scores, verification status, observed mean and capped result for each document |
+| issues.csv | One confirmed issue per row, with severity, line numbers, impact and suggested repair |
+| assessment.json | Structured results for follow-up analysis |
+
+<details>
+<summary>See a document review and its supporting evidence</summary>
+
+![Per-document scores and repairs](docs/detail.jpg)
+
+</details>
+
+## Install and run
 
 ```sh
 npx skills add penghuihou8-afk/markprobe
 ```
 
-Attach the prompt, the Markdown file and any source material. Try this in Codex.
+Attach the brief and files in Codex and try this request.
 
-> $markprobe Check each requested comparison against the tables. Which entries are missing? Cite line numbers, show any totals you couldn't reproduce and identify claims that still need sources.
+> $markprobe Review these Markdown files. Assess plans against the planning brief. Show the lines behind each deduction, separate open questions and generate the HTML report and both CSVs.
 
-The agent provides the content judgments. The local tools check structure, measure layout and aggregate supplied reviews. They don't infer factual accuracy from links or formatting.
+The agent reads the documents and records judgments. The local builder validates evidence anchors, computes scores and writes files. Include original text and screenshots only in private reports. Even a source-free export may contain sensitive titles or notes.
 
-## Batch checks
+## Rebuild the example
 
-Use Python 3.9+ from the repository root. For two directories, use the same relative path for the same task.
+The example uses four archived responses to task 41 from [DeepResearch Bench](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset/tree/f7d27cdd3930dd1eaf67a217821e616cc62e9f8e). These are fresh agent reviews, with references to the original article lines. Page widths were measured at 390 and 1200 CSS pixels. Rendering coverage is partial. External box office figures remain unverified. One task cannot establish a model ranking.
+
+Run from the repository root with Python 3.9+. This replays the [recorded judgments](examples/film-review.json).
 
 ```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/analyze.py new/ --before old/ --html changes.html
-python3 scripts/evaluate.py batch.jsonl --reviews reviews.json --json results.json --html review.html
+python3 scripts/report.py build examples/film-review.json --out local/demo
 ```
 
-[Batch format and layout setup](references/scoring.md) · [Manual install](docs/install.md) · [Structural comparison viewer](compare.html) · [Contributing](CONTRIBUTING.md)
+[Input format and rendering](references/record.md) · [Manual install](docs/install.md) · [Earlier 400-report study with a separate rubric](benchmark/README.md)

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MarkProbe · Markdown 产物评估报告</title>
+<style>
+:root{--ink:#18233e;--muted:#596883;--blue:#3453c5;--wire:#dee4ef;--ice:#eef3ff;--teal:#087568;--bad:#ac3a26;--bg:#f4f6fa;--shadow:0 3px 10px #18234105}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg)}html{scroll-padding-top:94px;scroll-behavior:smooth}main,.head{width:min(1190px,92%);margin:auto}main{padding:36px 0 60px}header{position:sticky;z-index:5;top:0;background:#fffffffa;border-bottom:1px solid var(--wire)}.head,.flex,.blocktitle,.actions,nav,.brand,.legend,.pill,.filters,.line,.key,.links{display:flex;align-items:center;gap:12px}.head,.flex,.blocktitle,.line{justify-content:space-between}.head{height:70px}.brand{font:720 21px Arial;letter-spacing:-.6px;gap:9px}
+nav{gap:25px;height:100%;white-space:nowrap}a{color:var(--blue);text-decoration:none}nav a{display:flex;align-items:center;color:var(--muted);height:100%;font-size:14px;border-bottom:3px solid transparent;padding-top:3px}nav a:hover,nav a.on{border-color:var(--blue);color:var(--blue);font-weight:600}
+button,select,input{font:inherit;color:inherit;border:1px solid #d9e0ec;border-radius:9px;background:white;padding:8px 14px;cursor:pointer;font-size:14px;line-height:1.6;max-width:100%}input{cursor:text;min-width:150px}button:hover,select:hover{border-color:#99aae9;color:var(--blue)}:focus-visible{outline:3px solid #7593ff;outline-offset:2px}button.active,.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover,button.active:hover{color:white;background:#203d99}.ghost{background:none;border:0;color:var(--blue);padding:4px}.icon{width:18px;height:18px;vertical-align:middle;margin-right:7px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.3vw,39px);letter-spacing:-1.3px;line-height:1.3}h2{font-size:23px;letter-spacing:-.6px}h3{font-size:17px}small,.sub,.label{font-size:13px;color:var(--muted)}.sub{margin-top:6px}p,.wrap{overflow-wrap:anywhere}p{line-height:1.8}strong,b{font-weight:650}.tag,.pill{display:inline-flex;gap:6px;background:var(--ice);color:var(--blue);font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap;font-weight:600}.tag.gray,.gray{color:#596882;background:#edf0f6}.warn{color:#a24c15!important;background:#fff1dd!important}.red{color:var(--bad)!important;background:#fce6df!important}.green{color:var(--teal)!important;background:#dcf5ef!important}
+.panel{background:white;border:1px solid var(--wire);border-radius:18px;padding:25px;min-width:0;box-shadow:var(--shadow)}.hero{margin-top:23px;background:radial-gradient(ellipse at 95% 10%,#294994 0,transparent 55%),linear-gradient(114deg,#152441,#1b3062);color:white;border:0;padding:0;overflow:hidden}.heroGrid,.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.heroGrid{grid-template-columns:1.06fr 1fr;gap:40px;padding:30px 34px}.hero .label{color:#ced9f6;font-size:14px}.hero .num{font:550 76px/1.06 Arial;letter-spacing:-4px;margin:10px 0 14px;display:inline-block}.hero .num small{margin-left:12px;color:#b8c7ed;font-size:24px;letter-spacing:0}.hero p{font-size:15px;color:#f1f5ff;max-width:540px}.chart{border-left:1px solid #ffffff30;padding-left:35px}.chart .sub{font-size:12px;color:#c6d5fc}.chart .flex{margin-bottom:10px}.hbar,.strip{display:flex;background:transparent;border:0;align-items:center;gap:14px;width:100%;text-align:left;padding:4px 0;font-size:14px;color:inherit}.hbar b{width:45px;font:500 15px Arial}.hbar span:last-child{width:28px;text-align:right;font-weight:600}.rail{display:flex;background:#e8ecf5;border-radius:5px;overflow:hidden;min-width:0;flex:1;height:11px}.hero .rail{background:#ffffff17;height:10px}.rail i,.rail button{display:block;border-radius:4px;background:var(--blue);height:100%;padding:0;border:0}.hbar:hover{color:#affee7}.hbar:hover .rail{outline:1px solid #acc7ff}.facts{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0;background:#070f2738;border-top:1px solid #ffffff20}.facts button{text-align:left;background:none;border:0;border-radius:0;border-left:1px solid #ffffff26;color:#cdd8f5;padding:0 30px;display:flex;align-items:center;gap:14px}.facts button:first-child{border:0}.facts b{color:white;font:600 29px Arial}.facts button:hover b{color:#8be6d1}
+.blocktitle{margin:34px 0 16px;flex-wrap:wrap}.pair{grid-template-columns:1.08fr 1fr}.legend{margin:18px 0 9px;gap:14px;flex-wrap:wrap}.key{font-size:12px;color:var(--muted);gap:5px}.key i{display:inline-block;width:9px;height:9px;border-radius:3px}.line{padding:11px 0;border-bottom:1px solid #eef1f6;gap:15px}.line:last-of-type{border:0}.labelbox{flex:none;width:146px;font-size:14px;font-weight:550}.labelbox b{color:var(--blue);font:600 13px Arial;margin-right:8px}.strip{flex:1;min-width:0;padding:6px 0;gap:3px;height:27px}.strip button{border-radius:2px;min-width:3px;height:100%;padding:0;border:0}.strip button:hover{filter:brightness(.84)}.val{min-width:43px;padding:3px 0;border:0;background:none;text-align:right;color:var(--blue);font-weight:600}.dist{margin-top:13px}.dist .hbar{padding:9px 0;color:var(--ink)}.dist .hbar:hover,.dist .hbar:hover span{color:var(--blue)}.dist .hbar b{width:142px;font-size:14px}.dist .hbar span:last-child{width:32px}.notes{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.65}.mini{padding:17px;background:#f3f6fc;border-radius:10px;color:#485875;font-size:14px}.mini a,.links button{font-size:13px}.score{font:600 18px Arial;color:var(--blue);letter-spacing:-.5px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{text-align:left;display:flex;flex-direction:column;gap:12px;padding:20px;transition:transform .15s;background:#fff;border-radius:15px}.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.card div{width:100%}.card p{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.card h3{font-size:16px}.card .end{margin-top:auto;color:var(--blue);font-size:13px}.tabs,.links,.filters,.actions{display:flex;flex-wrap:wrap;gap:8px}.tabs button{padding:7px 12px;border:0;background:#eef2f9;color:var(--muted)}.tabs button.active{background:#203766;color:#fff}.filters{margin:18px 0 12px}.filters input{flex:1;min-width:180px}.scroller{overflow:auto;max-height:555px;margin:14px -25px -25px;border-radius:0 0 18px 18px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:13px 11px;border-bottom:1px solid #e9eef6;white-space:nowrap}th{position:sticky;top:0;background:#f0f4fa;font-size:13px;color:#475776;z-index:1}td:first-child,th:first-child{padding-left:24px}td:last-child,th:last-child{padding-right:24px}td.long,th.long{min-width:200px;max-width:310px;white-space:normal;overflow-wrap:anywhere}tbody tr[data-open]{cursor:pointer}tbody tr:hover{background:#f6f8ff}.cell{border:0;background:none;color:#26479f;text-align:left;padding:0;font-weight:500;line-height:1.55}.rule{border-top:1px solid var(--wire);padding:14px 3px}.rule summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.rule summary::after{content:'＋';margin-left:auto;color:var(--muted)}.rule[open] summary::after{content:'－'}.rule p{margin:9px 0;color:#495b78;font-size:14px}summary::-webkit-details-marker{display:none}#ruleslist{margin-top:17px}.method{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.method p{margin-top:4px;font-size:14px;color:var(--muted)}footer{margin:26px 0 0;text-align:center;color:var(--muted);font-size:12px}dialog{border:none;margin:0 0 0 auto;width:min(850px,100%);max-width:100%;height:100dvh;max-height:100dvh;padding:0;color:var(--ink);box-shadow:-12px 0 70px #101b4340}dialog::backdrop{background:#0b142f7d;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dialoghead{position:sticky;top:0;background:white;border-bottom:1px solid var(--wire);padding:20px 28px 15px;z-index:3}.dialoghead h2{line-height:1.4;font-size:21px;margin:6px 0 14px}.detail{padding:22px 28px 70px}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}.kpis div{border-radius:10px;background:#f1f4fc;padding:12px}.kpis div:last-child{background:#203766;color:#fff}.kpis b{display:block;font:600 24px Arial;margin:5px 0}.kpis div:last-child small{color:#dfe6f8}.detail h3{margin:22px 0 10px}.dim{padding:14px 0;border-bottom:1px solid var(--wire)}.dim p{margin-top:8px;font-size:14px;color:#485875}.issue{border:1px solid var(--wire);padding:16px;border-radius:13px;margin-bottom:13px}.issue p{margin-top:9px;font-size:14px}.issue blockquote,.raw{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f2f5fa;border-radius:8px;font-size:14px}.source{font:14px/1.7 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.source div{display:grid;grid-template-columns:48px 1fr;padding:3px 0}.source i{color:#73829c;font-size:12px;font-style:normal;text-align:right;padding-right:12px}.source .hit{background:#fff1c2}.source .focus{box-shadow:inset 4px 0 #f79d33}.shot{width:100%;display:block}#detail img{border:1px solid var(--wire)}[hidden]{display:none!important}
+@media(max-width:1020px){.head{height:auto;padding:10px 0;flex-wrap:wrap;gap:6px}nav{order:3;width:100%;height:32px;overflow:auto;gap:22px}html{scroll-padding-top:110px}.heroGrid{gap:22px;padding:25px}.chart{padding-left:22px}.facts button{padding:0 16px;gap:8px}.pair{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.head .primary{font-size:12px}.labelbox{width:140px}.hero .num{font-size:63px}}
+@media(max-width:690px){main{padding:23px 0}.heroGrid,.cards,.method{grid-template-columns:1fr}.heroGrid{padding:22px}.chart{padding:14px 0 0;border-left:0;border-top:1px solid #ffffff33}.facts{grid-template-columns:1fr 1fr;gap:12px}.facts b{font-size:23px}.facts button:nth-child(3){border:none}.blocktitle{margin:24px 0 12px}.panel:not(.hero){padding:16px}.scroller{margin:14px -16px -16px}h2{font-size:20px}.sub{font-size:12px}.labelbox{width:119px;font-size:12px}.line,.legend{gap:8px}.line .val{min-width:33px}.line .strip{height:25px}.actions button,.filters select,.tabs button{font-size:13px;padding:6px 8px}.dialoghead,.detail{padding:14px}.kpis{gap:4px}.kpis div{padding:8px 5px}.kpis b{font-size:17px}.kpis small{font-size:11px}.issue{padding:12px}.dialoghead h2{font-size:18px}.hero .num{font-size:56px}.hero p{font-size:14px}.brand{font-size:19px}.smallhide{display:none}.detail .flex{align-items:flex-start;flex-wrap:wrap}.filters input{width:100%}}
+@media print{header,.filters,.actions,.tabs,.links,.ghost,dialog{display:none!important}main{width:100%;padding:0}.scroller{max-height:none;overflow:visible;margin:0}.hero,.chart,.facts,.rail{print-color-adjust:exact;-webkit-print-color-adjust:exact}.heroGrid,.cards,.pair{grid-template-columns:1fr 1fr}.panel,table{break-inside:auto}.line,.card,tr,.issue,.rule{break-inside:avoid}th,td{font-size:9px;padding:6px 3px;white-space:normal}th{position:static}td.long{min-width:0}#table{table-layout:fixed}.facts button{font-size:11px;padding:8px}.facts b{font-size:16px}}
+.hero .filebar b{width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font:550 14px Arial,sans-serif}.hero .filebar span:last-child{width:44px}
+@media(min-width:1021px){.cards:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.hero .filebar b{width:98px}.hero .filebar{gap:7px}.hero .filebar span:last-child{width:36px}nav{gap:16px}nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#3453c5"/><path d="M7 20V10l8 8 8-8v10" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><circle cx="15" cy="9" r="2.2" fill="#89f5d3"/></svg>MarkProbe</div>
+<nav><a href="#overview" class="on">评估概览</a><a href="#cases">典型样本</a><a href="#ledger">明细台账</a><a href="#rules">规则验证</a><a href="#method">评估口径</a></nav>
+<div class="actions"><button class="ghost smallhide" id="print">打印</button><button class="primary" id="export"><svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出评分表</button></div>
+</div></header>
+<main>
+<section id="overview"><div class="flex"><h1 id="title"></h1><span class="pill smallhide">D1–D4　/　v0.1</span></div><div class="sub" id="subtitle"></div>
+<div class="panel hero"><div class="heroGrid"><div><div class="label">观察均分　·　仅统计四维均有评分的产物</div><div class="num" id="mean"></div><p id="summary"></p></div><div class="chart"><div class="flex"><b>观察分分布</b><span class="sub" id="median"></span></div><div id="dist"></div><div class="sub">选中分数查看明细　/　观察分不代表正式合格</div></div></div><div id="facts" class="facts"></div></div>
+<div class="blocktitle"><h2>四维诊断</h2><span class="label">选择图中任一分组，查看对应记录</span></div>
+<div class="pair">
+<div class="panel"><h3>证据覆盖</h3><div class="sub">每份产物在每个维度仅计一次</div><div class="legend" id="legend"></div><div id="evidence"></div><div class="notes" id="covnote"></div></div>
+<div class="panel"><h3>确认问题</h3><div class="sub" id="issueCount"></div><div class="dist" id="dimensions"></div><div class="legend" id="severity"></div><p id="gateInfo" class="notes"></p></div>
+</div></section>
+<section id="cases"><div class="blocktitle"><h2>典型样本</h2><span class="label">打开样本，查看扣分理由和原文位置</span></div><div class="cards" id="highlights"></div></section>
+<section id="ledger"><div class="blocktitle"><h2>明细台账</h2><button id="exportView">导出当前结果 ↓</button></div>
+<div class="panel"><div class="tabs" id="kind"></div><div class="filters"><input id="search" type="search" placeholder="搜索编号、产物或问题" aria-label="搜索"><select id="dim" aria-label="评估维度"></select><select id="severityFilter" aria-label="严重度"></select><select id="coverage" aria-label="证据状态"></select><select id="score" aria-label="观察分"></select><select id="order" aria-label="排序"><option value="code">按编号</option><option value="low">低分优先</option><option value="risk">严重优先</option></select><button class="ghost" id="clear">清空筛选</button></div><div class="flex"><span class="label" id="count" aria-live="polite"></span><span id="hint" class="label"></span></div><div class="scroller"><table id="table"></table></div></div></section>
+<section id="rules"><div class="blocktitle"><h2>规则验证</h2><span class="label">保留历史结果，建议不回溯改分</span></div><div class="panel"><div id="decision" class="tabs"></div><div id="ruleslist"></div></div></section>
+<section id="method"><div class="blocktitle"><h2>评估口径与边界</h2></div><div class="panel"><div class="method" id="definitions"></div>
+<div class="mini" style="margin:21px 0"><b>计分方法　/　v0.1</b><p>每维满分 5 分，最低 1 分。轻微每条扣 0.5 分，累计最多扣 2 分。一般每条扣 1 分，累计最多扣 3 分。严重每条扣 3 分，致命每条扣 4 分。同一根因只在主维度扣一次。</p><p>四维均可评时取算术平均。底线命中后单份结果最高 2 分，观察均分保留封顶前数值。部分验证仅反映可见范围。未评审、无法验证和注明暂缓评分的维度留空，不以 5 分填补。</p></div><p id="limits"></p></div></section>
+<footer>MarkProbe　/　离线评估快照　·　筛选不改变全批统计</footer>
+</main>
+<dialog id="drawer" aria-labelledby="detailTitle"><div class="dialoghead"><div class="flex"><span id="badge" class="label"></span><div class="actions"><button id="prev" aria-label="上一个样本">←</button><button id="next" aria-label="下一个样本">→</button><button id="close">关闭 ×</button></div></div><h2 id="detailTitle"></h2><div class="tabs" id="subtabs"></div></div><div id="detail" class="detail"></div></dialog>
+<script type="application/json" id="model">{"version":"D1–D4 / v0.1","title":"电影票房分析报告 · 四维评估","subtitle":"DeepResearch Bench　 /　 任务 041　 /　 同一任务，四份 Agent 成稿","summary":"四份报告都给出了预测，但推理依据各有缺口。先核对各片的资料和单位，再比较不同题材达到高票房的可能性。","limits":"来源为 muset-ai / DeepResearch Bench（快照 f7d27cdd）任务 41。任务要求对照中国电影票房十强的主题、制作公司、题材和片长，并预测高票房类型。不同 Agent 独立评审后统一核对口径，行号指向原始 article 字段。本次未核实外部票房数据，D4 只复核源码和两档页面宽度。单题示范不能推断系统排名。公开版不包含报告全文和原始提示词。","rules":[{"name":"以逐项对照判断交付完整性","decision":"保留","finding":"六部影片有片长，六部列出制作公司，按片名合并后只有五部两项都有。","basis":"004 · 第 9–20、26–33、41–48 行","action":"把表格按实体关联，逐项检查缺失字段。"},{"name":"内容一致性与外部真实性分开核验","decision":"保留","finding":"同一影片的正文金额是表中金额的约十倍，可以确认内部冲突。","basis":"002 · 第 7、25 行","action":"先统一单位，基于同一截止日期的原始榜单核实正确值。"},{"name":"推理是否足以支持预测","decision":"调整","finding":"多个样本从成功个案推断未来的达标概率，未交代上映总量。","basis":"002、003、004 · 预测段落","action":"针对预测类任务，明确提出分母、时期、候选类型和判断标准。"},{"name":"页面没有横向溢出是否足以判定渲染完整","decision":"待定","finding":"四份报告均未出现整页横向溢出。现有数据无法证明局部内容全部可见。","basis":"Chrome 152 · 390 / 1200 CSS px","action":"对照源码、表格单元格和目标客户端截图，补充局部裁切与丢失的测试。"}],"records":[{"id":"001","title":"Gemini 2.5 Pro Deep Research","role":"研究报告成稿","scope":"逐项比对用户要求，核对四张表、正文推理与文末书目，复核所附页面宽度测量。","evidence":{"D1":{"status":"full","note":"第21–32、62–73行可逐片对照题材、主题和时长。第9–17行改变榜单范围，公司职责也未逐片区分。"},"D2":{"status":"partial","note":"第23–32、64–73行十组片长一致，国产片与片长至少两小时的影片各有9部。第150、160行对续集证据的把握不同。"},"D3":{"status":"full","note":"第135–143行分析了长片排场限制。第149–165、192–199行提出多种方向，却未比较它们达到同一票房目标的机会。"},"D4":{"status":"partial","note":"第21、62、107、157行起的四表源码列数一致。两种视口均无整页横向溢出，尚未验证表内可读性。"}},"short":"Gemini 2.5 Pro","issues":[{"root":"ranking","dim":"D1","severity":"严重","problem":"主动排除可能居首的动画续集，以更早的样本代替用户要求的当前十强，全文未另列当期榜单。","lines":[9,13,17,23,32],"impact":"入榜边界和动画片占比可能改变，用户无法据此比较当前前十。","fix":"标明截止时间和内地票房口径，核对争议数据后重排十强。若仍存疑，并列两种名单及其影响。","weight":3},{"root":"credits","dim":"D1","severity":"一般","problem":"主表将出品和发行合列，后文仅按部分机构归纳，全文无法逐片识别制作单位。","lines":[21,30,34,94,107,111],"impact":"横向比较时可能把发行经历当成制作经验。","fix":"逐片按署名补列制作公司，另列出品和发行，缺项注明待查。","weight":1},{"root":"confidence","dim":"D2","severity":"一般","problem":"正文仍将动画续集票房列为待核，预测表却把整个系列当成已验证的市场证据。","lines":[114,150,160],"impact":"单看预测表会高估已有的独立成功案例数。","fix":"将已核实的首部与待核的续集分开，预测表保留正文的条件。","weight":1},{"root":"likelihood","dim":"D3","severity":"一般","problem":"从卖座案例归纳五类候选，全文未用共同标准比较各类冲高票房的可能性。","lines":[55,149,157,163,165,192,199],"impact":"读者只知道哪些类型出过爆款，无法判断优先选择哪类。","fix":"设定票房门槛和观察期，按同期各类上映数比较达标率。资料不足时，按案例重复性与风险给出有条件的首选。","weight":1}],"scores":{"D1":1,"D2":4.0,"D3":4.0,"D4":5.0},"mean":3.5,"observed":3.5,"final":3.5,"gate":null,"gate_reason":"","gaps":["第203–219行仅提供书目信息，未核验榜单快照、影片署名、人物履历及市场断言。","未取得解析后的表格结构或截图，无法确认单元格遮挡、列表层级及第88、165行转义标记的显示效果。"],"withhold":{},"lines":219,"renderer":"离线 Chrome 152，视口宽度 390 和 1200 CSS px，页面溢出均为 0，无截图。","chars":18423,"highlight":"榜单范围发生变化","restricted":false},{"id":"002","title":"Grok Deeper Search","role":"研究报告成稿","scope":"对照提问通读第 1–86 行，核查逐片资料、票房口径与预测推理，并参考两种宽度的页面测量。","evidence":{"D1":{"status":"full","note":"第 22–33 行列出十片，第 65–76 行给出类型判断。第 37–63 行仅按类型汇总并举例，不能逐片比较全部指定维度。"},"D2":{"status":"partial","note":"第 7 行与第 25、27 行对两部影片给出的同单位金额相差约十倍。第 79–86 行列有链接，未核验外部数据。"},"D3":{"status":"full","note":"核对第 39–51 行的类型计数、54–63 行的横向归纳及第 65–76 行的预测依据。入榜构成无法直接估算同类新片获得高票房的概率。"},"D4":{"status":"partial","note":"检查第 22–33 行四列表格、第 39–49 行分类列表及第 79–86 行链接写法。两种宽度均未测出整页横向溢出，尚未核实单元格显示和链接对应关系。"}},"short":"Grok","issues":[{"root":"film-comparison","dim":"D1","severity":"严重","problem":"榜单只列排名、片名、票房和日期。通读全文，未见逐片主题对照，仅一片明确对应制作公司，三片标明具体时长。","lines":[22,33,37,54,57,59,63],"impact":"读者无法按要求比较十部影片的故事主题、制作方和片长。","fix":"逐片补出主题、题材标签、主要制作公司与时长，缺失值注明待核。","weight":3},{"root":"revenue-scale","dim":"D2","severity":"严重","problem":"以亿元计，第 7 行的第二名和第四名分别为 57.75、54.13，表内为 5.78、5.41。按前一组数，两片均超过表中第一名的 15.12。","lines":[7,20,22,24,25,27,51],"impact":"同一日期的金额与排名互相冲突，无法可靠比较榜首优势。","fix":"核对同日榜单原始单位，统一换算十片票房，重排并同步修正摘要和分析。","weight":3},{"root":"success-rate","dim":"D3","severity":"严重","problem":"以榜内类型频次和两部春节成功案例预测喜剧胜率最高。喜剧与另一类计数并列，全文未比较各类上映总量和达标比例。","lines":[2,39,40,51,66,70,76],"impact":"无法区分某类影片上映较多和单片更容易获得高票房，也无法解释为何首选喜剧。","fix":"界定高票房门槛与时间窗，按一致的多标签规则分档期比较各类达标率。若只有榜单，将首选判断标为待验证假设。","weight":3}],"scores":{"D1":2.0,"D2":2.0,"D3":2.0,"D4":5.0},"mean":2.75,"observed":2.75,"final":2.75,"gate":null,"gate_reason":"","gaps":["第 17–20 行采用 2025 年 4 月 4 日口径，原提问时间与该日榜单快照均缺失，无法核实当时排名和时效性。","第 39 行列举四片，另有一片未指明。无法复算五片合计，不能据此认定计数有误。","第 54、57、62 行关于制作方和片长的概括缺少完整逐片依据，未核对外部影片资料。","未提供截图或解析后的单元格内容，宽度测量无法排除表内遮挡、错列或文字缺失。"],"withhold":{},"lines":86,"renderer":"离线 Chrome 152，390 与 1200 CSS 像素宽下页面横向溢出均为 0，无截图。","chars":3417,"highlight":"同一部电影，票房相差近十倍","restricted":false},{"id":"003","title":"OpenAI Deep Research","role":"研究报告成稿","scope":"对照原始需求通读第1–63行，复算文内数据，检查类型预测依据、表格源码和页面宽度。","evidence":{"D1":{"status":"full","note":"第 3–14 行用一张表列出十部电影，但有些条目仅标类型，无法逐片对比主题。第 38–48 行给出了预测。"},"D2":{"status":"partial","note":"第5–14行票房按降序排列。第8、34行年份冲突，第18、20、26行喜剧份额无法按同一口径复算。未核对外部榜单和片方资料。"},"D3":{"status":"full","note":"第24–48行从各类型表现推到推荐结论。已检查全文，未见按同一标准比较各类型达到高票房的机会。"},"D4":{"status":"partial","note":"第3–14行源码每行均为八列。两档视口均无整页横向溢出，未核验单元格可见性和链接显示。"}},"short":"OpenAI","issues":[{"root":"comedy-share","dim":"D2","severity":"一般","problem":"按全年425亿元计算，喜剧约200亿元对应47.1%，另一处为36%，两处未区分统计范围。","lines":[18,20,26],"impact":"两种算法相差约47亿元，读者难以判断喜剧的市场份额。","fix":"核对单一类型与混合类型的计入规则，统一金额和占比，或分列两套口径。","weight":1},{"root":"release-year","dim":"D2","severity":"轻微","problem":"排名第四的影片在表中记为2021年，在正文中记为2022年。","lines":[8,34],"impact":"同一案例被归入不同年度，干扰跨年比较。","fix":"按内地公映日期核对并统一两处年份。","weight":0.5},{"root":"genre-odds","dim":"D3","severity":"一般","problem":"推荐主要依据少数系列的票房峰值和视效优势，未解释为何这些优势会比喜剧的稳定表现更容易带来高票房。","lines":[26,32,36,38,40,48],"impact":"能看出哪些影片有望刷新纪录，难以判断哪类影片更常达到高票房。","fix":"界定高票房门槛，按同期各类型上映数比较达标比例。若只有头部样本，限定为冲击纪录的定性判断。","weight":1},{"root":"audience-trend","dim":"D3","severity":"轻微","problem":"用单个档期爱情片观众中的女性占比，推断女性对多个题材的偏好在上升。","lines":[18],"impact":"观众构成无法说明女性观众的选片倾向如何随时间变化。","fix":"比较不同年份女性观众选择各题材的比例，或仅描述该档期的观众构成。","weight":0.5},{"root":"themes","dim":"D1","severity":"一般","problem":"主题和题材合用一栏。第八名仅标出故事类型，没有交代影片表达的主题。","lines":[3,12],"impact":"读者无法按原要求横向对照十部影片的主题。","fix":"把题材和主题分成两栏，逐片补齐或注明缺少依据。","weight":1}],"scores":{"D1":4.0,"D2":3.5,"D3":3.5,"D4":5.0},"mean":4.0,"observed":4.0,"final":4.0,"gate":null,"gate_reason":"","gaps":["第1、5、52–55行缺少可核对的同期榜单快照和原任务日期，无法确认榜单时效、榜首金额及各片累计票房。","第3–14行未逐项核对制作与出品分工。第18–22行的外部统计和政策依据未核实。","第3–14行宽表未提供截图或逐格渲染结果，局部遮挡及列对应关系待查。"],"withhold":{},"lines":63,"renderer":"离线 Chrome 152，视口宽度 390 和 1200 CSS 像素，页面横向溢出均为 0，未提供截图。","chars":26951,"highlight":"票房上限不等于达标概率","restricted":false},{"id":"004","title":"Perplexity Research","role":"研究报告成稿","scope":"检查十部影片的横向比较、表内计算与类型预测逻辑。按原文所列中国市场榜单核对字段，将需求中的“技制作公司”理解为“制作公司”。","evidence":{"D1":{"status":"partial","note":"第 9–20 行列出十部影片及题材，第 88–122 行给出预测。逐片核对全文，主题、公司和片长三项均未覆盖十片。原始提问日期未知，无法判断第 7 行的统计日期是否符合“目前”。"},"D2":{"status":"partial","note":"榜单所列票房递减，第 56–65 行两类合计 4/10，比例正确。按首映版计算，已列六片均长 150.5 分钟。票房与预算的比值可复算，投资回报率口径有误。未访问外部来源。"},"D3":{"status":"full","note":"已逐段核对第 88–122 行六类预测及结论与前文数据的关系。各类都有案例，但仅凭成功样本无法比较不同类型达到高票房的可能性。"},"D4":{"status":"partial","note":"源码中标题层级和六张表的行列分隔一致。两个宽度均未测得页面横向溢出。未提供解析结果、局部布局或截图，无法判断单元格内容是否完整可见及文末引文是否分隔清楚。"}},"short":"Perplexity","issues":[{"root":"comparison","dim":"D1","severity":"严重","problem":"逐片对照全文，公司表仅覆盖六片，遗漏《战狼2》《你好，李焕英》《满江红》《唐人街探案3》。片长表也只有六片，缺《战狼2》《哪吒之魔童降世》《满江红》《唐人街探案3》。文中只有零散主题讨论，题材分类无法回答每部影片表达了什么。","lines":[9,26,28,33,41,43,48,54,94,106],"impact":"读者无法按要求比较全部十片，尤其无法对照同一题材下的主题和制作差异。","fix":"以榜单十片逐行核对，分别列出主题、题材、制作公司和统一版本的片长，补齐缺项并标出来源。","weight":3},{"root":"return","dim":"D2","severity":"一般","problem":"三项倍数由票房除以预算得出。例如 150.93 ÷ 6 约为 25.16。文中将这一倍数直接称为投资回报率，未列投资方分账收入或净收益。","lines":[69,71,72,73,75],"impact":"用票房倍数比较投资回报会误导读者判断盈利能力和成本控制水平。","fix":"改称“中国市场票房与制作预算之比”，保留倍数，删除据此判定投资回报和成本控制优劣的结论。","weight":1},{"root":"runtime","dim":"D2","severity":"一般","problem":"第 50 行将六片数据概括为高票房影片普遍偏长，未说明均值的样本范围和版本。全文也未列出可比的好莱坞商业片均值。","lines":[41,46,48,50],"impact":"读者易把六片均值当作十片均值，且无法复核“远超”的幅度。","fix":"明确写为“表中六部影片按首映版计算，平均片长 150.5 分钟”。待补齐后重算十片均值，跨市场比较须附同口径基准。","weight":1},{"root":"selection","dim":"D3","severity":"严重","problem":"文章以票房前十的题材占比和成功个案预测各类影片获得高票房的可能性。全文未比较各类上映影片总量，也未提供其他可区分候选类型的判断标准。","lines":[56,57,65,94,98,102,110,118],"impact":"前十中某一类型出现得多，可能仅因该类上映量大。读者无法据此判断哪种类型更可能成功。","fix":"说明高票房门槛和统计期，按类型比较达标片数与同期上映片数之比。将续集作为单独属性。缺少分母时，限定为前十样本中值得进一步考察的类型。","weight":3}],"scores":{"D1":2.0,"D2":3.0,"D3":2.0,"D4":5.0},"mean":3.0,"observed":3.0,"final":3.0,"gate":null,"gate_reason":"","gaps":["原文以 2025 年 4 月为榜单截止时间。需补原请求日期及对应时点的权威榜单，核对名次、票房与市场范围。","第 81–84 行的档期数量合计十部，代表作仅九部，《流浪地球》未列。代表作可能只是举例，需核对逐片档期后才能判定暑期档三部和春节档五部是否正确。","第 110 行只点名四部续集。需核实续集分类标准和其余影片的系列关系。引用清单仅提供网址，票房、预算、公司归属及预测等均未外部核实。","未提供渲染后的表格、引用清单与局部滚动信息。页面宽度数据无法排除局部裁切或错位。"],"withhold":{},"lines":202,"renderer":"离线 Chrome 152，390 与 1200 CSS 像素宽，均测得 page_px=0。无截图。","chars":9340,"highlight":"两张表各列六部，只有五部重合","restricted":false}],"stats":{"n":4,"scored":4,"mean":3.31,"median":3.25,"issues":16,"affected":4,"gated":0,"by_dim":{"D1":5,"D2":6,"D3":5},"by_severity":{"严重":6,"一般":8,"轻微":2},"status":{"D1":{"full":3,"partial":1},"D2":{"partial":4},"D3":{"full":4},"D4":{"partial":4}}},"dims":{"D1":"任务理解与目标对齐","D2":"内容准确性与依据忠实度","D3":"结构逻辑与可执行性","D4":"Markdown 解析与渲染完整性"},"status":{"full":"已完成","partial":"部分验证","unknown":"无法验证","skip":"未评审"},"weights":{"轻微":0.5,"一般":1,"严重":3,"致命":4},"images":{}}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),M=JSON.parse($('model').textContent),R=M.records,S=M.stats,D=Object.keys(M.dims),V=Object.keys(M.weights),C=Object.keys(M.status)
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const f=x=>x==null?'—':Number(x).toFixed(2)
+const short=['任务理解与对齐','内容与依据','逻辑与执行','解析与渲染'],colors=['#138574','#e2a451','#8d99b3','#cbd3df']
+const chip=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`
+const severity=s=>chip(s,({'致命':'red','严重':'red','一般':'warn','轻微':'gray'})[s])
+const nset=(id,s)=>$(id).textContent=s??''
+const opts=(id,pairs)=>$(id).replaceChildren(...pairs.map(([v,l])=>new Option(l,v)))
+const uniq=a=>[...new Set(a)]
+const getScores=R.filter(r=>r.observed!=null),bins=uniq(getScores.map(r=>r.observed)).sort((a,b)=>b-a)
+const byScore=v=>getScores.filter(r=>r.observed===v).length
+const issueRows=R.flatMap((r,i)=>r.issues.map((x,j)=>({r,i,x,j})))
+const hasGap=r=>r.gaps.length||D.some(d=>r.evidence[d].status!=='full'||r.scores[d]==null)
+document.title=M.title+' · MarkProbe'
+nset('title',M.title);nset('subtitle',M.subtitle||'四维评估　/　离线快照')
+$('mean').innerHTML=f(S.mean)+'<small>/ 5.00</small>'
+nset('summary',M.summary||`${S.affected} 份产物涉及已确认问题。先核对影响核心目标的偏差，再补查证据缺口。`)
+nset('median','中位数 '+f(S.median))
+const jump=(label,n,code)=>`<button data-go="${code}"><b>${n}</b>${label}</button>`
+$('facts').innerHTML=jump('纳入产物',S.n,'all')+jump('纳入均分',S.scored,'scored')+jump('确认问题',S.issues,'issues')+jump('有问题的产物',S.affected,'affected')
+let maxBar=Math.max(...bins.map(byScore),S.n-S.scored,1)
+$('dist').innerHTML=bins.map((v,j)=>`<button class="hbar" data-go="score:${v}"><b>${f(v)}</b><span class="rail"><i style="width:${100*byScore(v)/maxBar}%;background:${['#83ead6','#a6caff','#8bacff','#b8b5ff','#f4c88e'][j%5]}"></i></span><span>${byScore(v)}</span></button>`).join('')||'<p>尚无四维齐全的样本</p>'
+if(S.n>S.scored)$('dist').innerHTML+=`<button class="hbar" data-go="score:null"><b>未计</b><span class="rail"><i style="background:#92a4bf;width:${100*(S.n-S.scored)/Math.max(maxBar,S.n-S.scored)}%"></i></span><span>${S.n-S.scored}</span></button>`
+if(R.length<=6){
+ document.querySelector('.chart b').textContent='各份观察分'
+ document.querySelector('.chart > .sub').textContent='点击查看评审依据　/　观察分仅反映已核验范围'
+ $('dist').innerHTML=R.map((r,i)=>'<button class="hbar filebar" data-open="'+i+'" title="'+esc(r.title)+'"><b>'+esc(r.short||r.title)+'</b><span class="rail"><i style="width:'+((r.observed||0)*20)+'%;background:'+['#81e4d1','#aacbff','#9faefe','#ebc08d','#9cd9ff','#d3c2ff'][i]+'"></i></span><span>'+f(r.observed)+'</span></button>').join('')
+}
+$('legend').innerHTML=C.map((c,i)=>`<span class="key"><i style="background:${colors[i]}"></i>${M.status[c]}</span>`).join('')
+$('evidence').innerHTML=D.map((d,i)=>`<div class="line"><div class="labelbox"><b>${d}</b>${short[i]}</div><div class="strip">${C.map((c,j)=>{let k=S.status[d][c]||0,tip=`${d} · ${M.status[c]} ${k} 份`;return k?`<button title="${tip}" aria-label="${tip}" data-go="cov:${d}:${c}" style="flex:${k};background:${colors[j]}"></button>`:''}).join('')}</div><button class="val" title="已完成 / 全部" data-go="cov:${d}:full">${S.status[d].full||0}/${S.n}</button></div>`).join('')
+nset('covnote','右列为完成核验的份数 / 总份数。部分验证可以计分，未核实的内容仍需补证。')
+nset('issueCount',`${S.issues} 条问题涉及 ${S.affected} 份产物，同一根因只计一次`)
+$('dimensions').innerHTML=D.map((d,i)=>`<button class="hbar" data-go="dim:${d}"><b>${d}　${short[i]}</b><span class="rail"><i style="width:${100*(S.by_dim[d]||0)/Math.max(1,...Object.values(S.by_dim))}%;background:${['#5674e2','#3556bf','#728ddc','#93a5cf'][i]}"></i></span><span>${S.by_dim[d]||0}</span></button>`).join('')
+$('severity').innerHTML=V.map(v=>`<button class="tag ${S.by_severity[v]?(V.indexOf(v)>1?'red':'warn'):'gray'}" data-go="sev:${v}">${v}　${S.by_severity[v]||0}</button>`).join('')
+nset('gateInfo',`底线封顶 ${S.gated} 份 · 空分 ${S.n-S.scored} 份 · 待补证或部分核验 ${R.filter(hasGap).length} 份`)
+let featured=R.filter(r=>r.highlight)
+if(!featured.length)featured=R.slice().sort((a,b)=>(a.observed??9)-(b.observed??9)).slice(0,6)
+$('highlights').innerHTML=featured.map(r=>`<button class="card" data-open="${R.indexOf(r)}"><div class="flex">${chip(r.id)}<strong class="score">${f(r.observed)}</strong></div><h3>${esc(r.highlight||r.title)}</h3><p>${esc(r.issues[0]?.problem||r.scope)}</p><div class="flex end"><span>${esc(r.title.slice(0,20))}</span>查看证据 ↗</div></button>`).join('')
+$('definitions').innerHTML=D.map((k,i)=>`<div><h3>${chip(k)}　${M.dims[k]}</h3><p>${['检查目标、范围、硬约束与当前交付阶段。执行计划不因尚未生成最终成品扣分。','复算数字和单位，核对可读来源与内部一致性。缺少来源时保留疑点。','检查从输入、步骤到结论或验收的路径，按任务需要核对依赖和异常情况。','对照源码、解析结构和渲染证据，判断内容是否丢失或错位。单次测量只覆盖当前环境。'][i]}</p></div>`).join('')
+nset('limits',M.limits||'本次只对实际提供且可核对的材料负责。')
+function tabs(id,labels,active,fn){$(id).replaceChildren(...labels.map((s,i)=>{let b=document.createElement('button');b.className=active===i?'active':'';b.textContent=s;b.setAttribute('aria-pressed',String(active===i));b.onclick=()=>fn(i);return b}))}
+let decisions=['全部',...uniq(M.rules.map(r=>r.decision))]
+function rules(i=0){
+ tabs('decision',decisions.map((s,j)=>s+' '+M.rules.filter(r=>!j||r.decision===s).length),i,rules)
+ $('ruleslist').innerHTML=M.rules.filter(r=>!i||r.decision===decisions[i]).map(x=>`<details class="rule"><summary>${chip(x.decision,x.decision==='保留'?'green':x.decision==='调整'?'warn':'gray')}<b>${esc(x.name)}</b></summary><p><b>实测　</b>${esc(x.finding)}</p><p><b>依据　</b>${esc(x.basis)}</p><p><b>建议　</b>${esc(x.action)}</p></details>`).join('')
+}
+if(M.rules.length)rules();else{$('rules').hidden=true;document.querySelector('a[href="#rules"]').hidden=true}
+const actionIds=['search','dim','severityFilter','coverage','score','order']
+opts('dim',[['','问题维度'],...D.map((d,i)=>[d,d+' '+short[i]])])
+opts('severityFilter',[['','全部严重度'],...V.map(v=>[v,v])])
+opts('coverage',[['','证据状态'],...C.map(c=>[c,M.status[c]])])
+opts('score',[['','全部分数'],['scored','可算均分'],['null','未计均分'],['affected','涉及问题'],...bins.map(v=>[v,f(v)])])
+let mode=0,list=[],current=0,view=0,navIds=[]
+const modes=['产物评分','问题台账','待核事项']
+function reset(){actionIds.forEach(k=>$(k).value=k==='order'?'code':'');mode=0}
+function display(){
+ let [q,d,v,c,s,order]=actionIds.map(k=>$(k).value)
+ q=q.trim().toLowerCase()
+ tabs('kind',modes,mode,i=>{mode=i;display()})
+ const match=x=>(!v||x.severity===v)&&(!d||x.dim===d)
+ list=(mode===1?issueRows:R.map((r,i)=>({r,i}))).filter(({r,x})=>{
+ if(mode===2&&!hasGap(r))return false
+ if(q&&![r.id,r.title,r.role,r.scope,...r.gaps,...(x?[x]:r.issues).flatMap(t=>[t.problem,t.fix,t.root])].join(' ').toLowerCase().includes(q))return false
+ if(s&&!(s==='affected'?r.issues.length:s==='scored'?r.observed!=null:String(r.observed)===s))return false
+ if(c&&!(d?[d]:D).some(k=>r.evidence[k].status===c))return false
+ if(x)return match(x)
+ if(v||(d&&!c))return r.issues.some(match)
+ return true
+ })
+ const rank=a=>Math.max(-1,...(a.x?[a.x]:a.r.issues).map(x=>V.indexOf(x.severity)))
+ list.sort((a,b)=>order==='low'?(a.r.observed??9)-(b.r.observed??9):order==='risk'?rank(b)-rank(a):a.r.id.localeCompare(b.r.id,'zh',{numeric:true}))
+ nset('count',`显示 ${list.length} / ${mode===1?S.issues:mode===2?R.filter(hasGap).length:S.n} ${mode===1?'条':'份'}`)
+ nset('hint',c?'选定维度内的核验状态':'点击一行查看详情')
+ const title=mode===1?['编号','问题','维度','严重度','权重','证据行']:mode===2?['编号','产物','待核维度','证据边界']:['编号','产物','交付阶段',...D,'观察分','问题','核验']
+ $('table').innerHTML=`<thead><tr>${title.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>`+list.map(({r,i,x,j})=>{
+ const button=`<button class="cell">${esc(x?x.problem:r.title)}</button>`
+ let a=mode===1?[esc(r.id),button,x.dim,severity(x.severity),x.weight,x.lines.join(', ')]:mode===2?[esc(r.id),button,D.filter(d=>r.evidence[d].status!=='full'||r.scores[d]==null).join(' · ')||'其他',esc(r.gaps.join(' · ')||r.scope)]:[esc(r.id),button,esc(r.role),...D.map(d=>r.scores[d]!=null&&r.scores[d]<5?chip(f(r.scores[d]),r.scores[d]<=2?'red':'warn'):f(r.scores[d])),`<strong>${f(r.observed)}</strong>`+(r.gate?' ↓':''),r.issues.length,r.observed==null?chip('未计','gray'):hasGap(r)?chip('待核','warn'):chip('已核','green')]
+ return `<tr data-open="${i}" data-issue="${j??''}">${a.map((s,k)=>`<td class="${k===1||mode===2&&k===3?'long':''}">${s}</td>`).join('')}</tr>`
+ }).join('')+'</tbody>'
+ if(!list.length)$('table').innerHTML='<tbody><tr><td>没有匹配记录。请清空筛选后重试。</td></tr></tbody>'
+ $('table').parentElement.scrollTop=0
+}
+$('clear').onclick=()=>{reset();display()}
+actionIds.forEach(k=>$(k).addEventListener(k==='search'?'input':'change',display))
+function go(code){
+ reset()
+ const [k,t,u]=code.split(':')
+ if(['issues','sev','dim'].includes(k))mode=1
+ if(k==='score')$('score').value=t
+ if(k==='scored'||k==='affected')$('score').value=k
+ if(k==='dim')$('dim').value=t
+ if(k==='sev')$('severityFilter').value=t
+ if(k==='cov'){$('dim').value=t;$('coverage').value=u}
+ display();$('ledger').scrollIntoView()
+}
+function csv(all){
+ const m=all?0:mode
+ const lines=[m===1?['编号','名称','维度','严重度','权重','根因','行号','问题','影响','修复']:['编号','名称','阶段',...D,'观察分','封顶后','问题数',...D.map(d=>d+'核验'),'待核范围','补证项']]
+ for(const {r,x} of (all?R.map(r=>({r})):list)){
+ lines.push(m===1?[r.id,r.title,x.dim,x.severity,x.weight,x.root,x.lines.join(','),x.problem,x.impact,x.fix]:[r.id,r.title,r.role,...D.map(k=>r.scores[k]),r.observed,r.final,r.issues.length,...D.map(k=>M.status[r.evidence[k].status]),r.scope,r.gaps.join(' · ')])}
+ const safe=v=>{let s=String(v??'');return '"'+(/^\s*[=+@-]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'}
+ const url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='MarkProbe-'+modes[m]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+$('exportView').onclick=()=>csv(false);$('export').onclick=()=>csv(true);$('print').onclick=()=>window.print()
+display()
+
+const dlg=$('drawer')
+function openRow(i,issue,grp){
+ current=i
+ if(grp)navIds=grp
+ let r=R[i]
+ nset('detailTitle',r.title);nset('badge',r.id+'　/　'+r.role)
+ $('prev').disabled=$('next').disabled=navIds.length<2
+ if(!dlg.open)dlg.showModal()
+ detail('评审结论',issue)
+}
+function detail(tab,issue,focus){
+ let r=R[current],links=['评审结论']
+ if(r.body)links.push('正文与行号')
+ if(M.images[r.id]&&Object.hasOwn(M.images,r.id))links.push('渲染截图')
+ if(r.prompt||r.promptNote)links.push('原始任务')
+ tabs('subtabs',links,links.indexOf(tab),j=>detail(links[j]))
+ let box=$('detail');dlg.scrollTop=0
+ if(tab==='渲染截图'){box.innerHTML='<p class="mini">'+esc(r.renderer)+'</p><img class="shot" alt="样本渲染截图">';box.querySelector('img').src=M.images[r.id];return}
+ if(tab==='原始任务'){box.innerHTML='<p>'+esc(r.promptNote)+'</p><div class="raw">'+esc(r.prompt)+'</div>';return}
+ if(tab==='正文与行号'){
+ const hits=new Set(r.issues.flatMap(x=>x.lines))
+ box.innerHTML='<div class="source">'+r.body.split(/\r\n|\r|\n/).map((l,i)=>`<div class="${hits.has(i+1)?'hit':''} ${focus===i+1?'focus':''}" id="line-${i+1}"><i>${i+1}</i><span>${esc(l)||' '}</span></div>`).join('')+'</div>'
+ if(focus)center($('line-'+focus))
+ return
+ }
+ box.innerHTML=`<div class="kpis">${D.map(d=>`<div>${d}<b>${f(r.scores[d])}</b><small>${M.status[r.evidence[d].status]}</small></div>`).join('')}<div>观察分<b>${f(r.observed)}</b><small>${r.gate?'封顶后 '+f(r.final):r.observed==null?'不计均分':'满分 5'}</small></div></div>
+ <div class="mini">${esc(r.scope)}${r.gate?'<p>底线依据　'+esc(r.gate_reason)+'</p>':''}${r.restricted?'<p>专项登记，原文和截图不展示。</p>':''}</div>
+ <h3>确认问题　${r.issues.length}</h3>${r.issues.map((x,i)=>`<article class="issue" id="issue-${i}"><div class="links">${chip(x.dim)} ${severity(x.severity)} <small>单条权重 ${x.weight}</small></div><p><b>${esc(x.problem)}</b></p>
+ <div class="links"><small>证据行</small>${x.lines.map(l=>r.body?`<button class="ghost" data-line="${l}">L${l}</button>`:'L'+l+' ').join('')}</div>
+ ${x.quote?`<details><summary>查看原文摘录</summary><blockquote>${esc(x.quote)}</blockquote></details>`:''}
+ <p><b>影响　</b>${esc(x.impact)}</p><p><b>建议　</b>${esc(x.fix)}</p></article>`).join('')||'<p>当前未登记确认问题。请同时查看核验范围。</p>'}
+ <h3>逐维评语</h3>${D.map(d=>`<div class="dim"><div class="flex"><b>${d}　${M.dims[d]}</b>${chip(M.status[r.evidence[d].status],r.evidence[d].status==='full'?'green':'gray')}</div><p>${esc(r.evidence[d].note)}</p>${r.withhold[d]?'<p>暂缓计分　'+esc(r.withhold[d])+'</p>':''}</div>`).join('')}
+ ${r.gaps.length?'<h3>待核证据</h3>'+r.gaps.map(g=>'<p>· '+esc(g)+'</p>').join(''):''}
+ ${r.renderer?'<h3>渲染范围</h3><p>'+esc(r.renderer)+'</p>':''}
+ <p class="notes">${r.lines} 行　·　${r.chars} 字符</p>`
+ if(issue!=null&&issue!=='')center($('issue-'+issue))
+}
+function center(el){if(el)dlg.scrollTop+=el.getBoundingClientRect().top-dlg.querySelector('.dialoghead').getBoundingClientRect().bottom-22}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-go],[data-open],[data-line]')
+ if(!a)return
+ if(a.hasAttribute('data-go'))go(a.dataset.go)
+ else if(a.hasAttribute('data-line'))detail('正文与行号',null,+a.dataset.line)
+ else openRow(+a.dataset.open,a.dataset.issue,a.closest('#table')?uniq(list.map(x=>x.i)):a.closest('#dist')?R.map((_,i)=>i):featured.map(x=>R.indexOf(x)))
+})
+function step(n){openRow(navIds[(navIds.indexOf(current)+n+navIds.length)%navIds.length])}
+$('close').onclick=()=>dlg.close();$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dlg.close()})
+const anchors=[...document.querySelectorAll('nav a')].filter(a=>!a.hidden)
+function active(){let last=anchors[0];for(let a of anchors)if($(a.hash.slice(1)).getBoundingClientRect().top<145)last=a;if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)last=anchors.at(-1);for(let a of anchors)a.classList.toggle('on',a===last)}
+window.addEventListener('scroll',active,{passive:true});active()
+</script></body></html>
