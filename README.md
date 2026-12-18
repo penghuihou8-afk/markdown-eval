@@ -1,68 +1,38 @@
 # MarkProbe
 
-[简体中文](README.zh-CN.md) · [Agent instructions](SKILL.md) · [Field guide](references/playbook.md) · [Examples](examples/)
+[简体中文](README.zh-CN.md) · [Skill](SKILL.md) · [Examples](examples/)
 
-## Which documents got worse?
+MarkProbe compares Markdown files before and after a prompt or model change. It shows which files started failing and which ones you fixed.
 
-A higher pass rate can hide a broken report. Match old and new tasks, review the regressions first, and keep syntax checks separate from evidence about content.
+In the [old](examples/old/) and [new](examples/new/) folders, **one of two files passes** the structural checks.
 
-![The overall structural pass rate rose by 20 percentage points. Two previous passes now fail. Review those cases before a release decision. The small folder fixture below also shows a zero net change with a real regression.](docs/preview.svg)
+![brief.md gains a required Summary section while memo.md loses the URL on line 5.](docs/preview.svg)
 
-The overall structural pass rate rose by 20 percentage points. Two previous passes now fail. Review those cases before a release decision. The small folder fixture below also shows a zero net change with a real regression.
+[brief.md](examples/new/brief.md) gained its required `Summary`. In [memo.md](examples/new/memo.md), line 5 now says `[Reference]()`. The reader can no longer follow the citation.
 
-## Try it without Python
+## Compare two directories
 
-**In your browser** · [Download ZIP](https://github.com/penghuihou8-afk/markprobe/archive/refs/heads/main.zip) and open `lab.html`. Paste a MarkProbe JSON report or labeled before/after decisions. Search case IDs and isolate regressions. Markdown parsing runs in the optional CLI. All examples are synthetic. Use Print report to save a PDF.
+Keep each task at the same relative path in both directories. New and missing files are listed separately. Run these commands from the repository root with Python 3.9+.
 
-**With an agent** · Install the skill with the optional [Skills CLI](https://github.com/vercel-labs/skills) or use the manual path below.
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/analyze.py examples/new --before examples/old --profile examples/profile.json --html review.html --json cases.json
+```
+
+Open `review.html`. In the [rule profile](examples/profile.json), `require` names mandatory sections and `blocking` determines which findings fail a document. Other checks cover empty files, skipped heading levels, uneven tables and unclosed code fences. Verifying claims and citations still takes source material.
+
+## Browse regressions
+
+[Download the project](https://github.com/penghuihou8-afk/markprobe/archive/refs/heads/main.zip), unzip it and open `lab.html`. Select **Show regressions only** to narrow the built-in ten-file example to two files. To inspect the pair above, load your `cases.json` and click **Analyze input**.
+
+## Review with an agent
 
 ```sh
 npx skills add penghuihou8-afk/markprobe
 ```
 
-Try this prompt in Codex. In Claude Code, use `/markprobe` with the same request.
+Give the agent the original brief, source material and both drafts. Here's a sample request for Codex.
 
-> $markprobe Review these two batches against the brief. List regressions, missing tasks and any claims that need evidence. Separate structural failures from editorial judgment.
+> $markprobe Start with files that used to pass. Point me to the broken lines and tell me what a reader can no longer do. List any claims you couldn't verify separately.
 
-<details><summary>Manual installation, updates and removal</summary>
-
-Copy the extracted folder containing SKILL.md to one of these project paths. Rename the folder exactly as shown. Keep scripts and references together.
-
-| Client | Project folder |
-| --- | --- |
-| Codex | `.agents/skills/markprobe/` |
-| Claude Code | `.claude/skills/markprobe/` |
-
-Start a fresh session. Check the skill appears and try the sample question. For updates compare your edits before replacing this one folder. To uninstall move that folder out of the discovery path. Other clients may require different paths.
-
-</details>
-
-## Choose a workflow
-
-| Task | What you get |
-| --- | --- |
-| One document | Review instructions, source support, numerical consistency and reader impact. |
-| Batch audit | Inspect six structural rules. Separate blockers from advisories with a JSON profile. |
-| Release review | Match relative paths, expose regressions and track newly introduced rule hits. |
-
-## Reproduce the analysis
-
-For exact calculations use Python 3.9+ from the project root. Choose fresh output paths.
-
-```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/analyze.py --demo --html report.html --json report.json
-python3 scripts/analyze.py examples/new --before examples/old --profile examples/profile.json --html audit.html --json cases.json
-python3 scripts/analyze.py examples/new --require Summary --ignore heading-jump
-python3 -B -m unittest -v
-```
-
-The browser and the script work locally. The agent can explain a small case directly in chat. The local CLI accepts files up to 32 MB each. The browser accepts text up to 2 MB and includes a resettable sample.
-
-## Limitations and privacy
-
-The CLI checks heading jumps, empty destinations, pipe-table width, unclosed fences, blank files and missing sections. It never verifies factual accuracy. Complex renderer-specific syntax needs review in the target renderer. Identical paths must represent the same task.
-
-Use redacted inputs. Your agent may transmit context under its own data policy. Review local outputs before sharing. Client installation paths are documented for manual verification.
-
-[Evaluation cases](docs/evaluation.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
+[Manual install](docs/install.md) · [Method](references/playbook.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
