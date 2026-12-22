@@ -2,13 +2,13 @@
 
 Evaluate AI-generated Markdown for task alignment, accuracy, logic, and rendering quality.
 
-[简体中文](README.zh-CN.md) · [Download sample report](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html) · [Rubric](references/dimensions.md) · [SKILL.md](SKILL.md)
+[简体中文](README.zh-CN.md) · [Download sample report](https://github.com/PenghuiHou/markdown-eval/raw/refs/heads/main/examples/report.html) · [Rubric](references/dimensions.md) · [SKILL.md](SKILL.md)
 
 Give your agent **the original brief and one or more Markdown files**. Markdown Eval produces an **interactive HTML review** with four scores, the evidence behind each deduction and a proposed fix. It distinguishes a plan from a finished deliverable and records what the reviewer could not verify.
 
-[![Markdown Eval report comparing four responses to the same research task. Download the interactive example.](docs/report.jpg)](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html)
+[![Markdown Eval report comparing four responses to the same research task. Download the interactive example.](docs/report.jpg)](https://github.com/PenghuiHou/markdown-eval/raw/refs/heads/main/examples/report.html)
 
-Open the [downloaded HTML](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html) in a browser. Select a report to inspect its issues, filter by dimension or export the rows you want to fix. The current report interface is in Chinese.
+Open the [downloaded HTML](https://github.com/PenghuiHou/markdown-eval/raw/refs/heads/main/examples/report.html) in a browser. Select a report to inspect its issues, filter by dimension or export the rows you want to fix. The current report interface is in Chinese.
 
 ## What gets checked?
 
@@ -31,7 +31,7 @@ Each dimension starts at five. A root cause counts once. The mean requires all f
 
 | File | Contents |
 | --- | --- |
-| [report.html](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/examples/report.html) | Offline dashboard, issue filters, per-document reviews and CSV export |
+| [report.html](https://github.com/PenghuiHou/markdown-eval/raw/refs/heads/main/examples/report.html) | Offline dashboard, issue filters, per-document reviews and CSV export |
 | scores.csv | Four scores, verification status, observed mean and capped result for each document |
 | issues.csv | One confirmed issue per row, with severity, line numbers, impact and suggested repair |
 | assessment.json | Structured results for follow-up analysis |
@@ -46,7 +46,7 @@ Each dimension starts at five. A root cause counts once. The mean requires all f
 ## Install and run
 
 ```sh
-npx skills add penghuihou8-afk/markdown-eval
+npx skills add PenghuiHou/markdown-eval
 ```
 
 Attach the brief and files in Codex and try this request.

@@ -1,6 +1,6 @@
 # Agent report audit 01
 
-[中文交互报告，下载后打开](https://github.com/penghuihou8-afk/markdown-eval/raw/refs/heads/main/lab.html) · [Cases](cases.csv) · [Scores and intervals](summary.json) · [Checksums](sources.json)
+[中文交互报告，下载后打开](https://github.com/PenghuiHou/markdown-eval/raw/refs/heads/main/lab.html) · [Cases](cases.csv) · [Scores and intervals](summary.json) · [Checksums](sources.json)
 
 ## Scope
 

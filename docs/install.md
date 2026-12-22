@@ -1,6 +1,6 @@
 # Manual installation
 
-[Download the archive](https://github.com/penghuihou8-afk/markdown-eval/archive/refs/heads/main.zip) and extract it. Rename the folder containing `SKILL.md` to `markdown-eval`. Copy the entire folder into the skills directory for your client.
+[Download the archive](https://github.com/PenghuiHou/markdown-eval/archive/refs/heads/main.zip) and extract it. Rename the folder containing `SKILL.md` to `markdown-eval`. Copy the entire folder into the skills directory for your client.
 
 | Client | Path from project root |
 | --- | --- |
@@ -13,6 +13,6 @@ Save any local edits before replacing the folder to update. To uninstall a manua
 
 ## 手动安装
 
-[下载并解压](https://github.com/penghuihou8-afk/markdown-eval/archive/refs/heads/main.zip)，将含有 `SKILL.md` 的文件夹改名为 `markdown-eval`，连同脚本和参考资料一起放到上表对应的项目目录。重新打开会话，在 Codex 中输入 `$markdown-eval`，或在 Claude Code 中输入 `/markdown-eval`，接上[中文示例](../README.zh-CN.md)中的问题。
+[下载并解压](https://github.com/PenghuiHou/markdown-eval/archive/refs/heads/main.zip)，将含有 `SKILL.md` 的文件夹改名为 `markdown-eval`，连同脚本和参考资料一起放到上表对应的项目目录。重新打开会话，在 Codex 中输入 `$markdown-eval`，或在 Claude Code 中输入 `/markdown-eval`，接上[中文示例](../README.zh-CN.md)中的问题。
 
 更新前请备份本地修改。要卸载手动安装的版本，将该文件夹移出技能目录即可。
